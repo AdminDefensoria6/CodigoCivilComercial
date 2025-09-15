@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código Civil y Comercial de la Nación</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: left;
+            padding: 12px;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #ddd;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .controls input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 200px;
+        }
+        .controls button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .controls button:hover {
+            background-color: #45a049;
+        }
+        @media print {
+            .controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Código Civil y Comercial de la Nacion</h1>
+
+    <div class="controls">
+        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Buscar por concepto o plazo...">
+        <button onclick="window.print()">Imprimir</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Concepto/Acto</th>
+                <th>Plazo</th>
+                <th>Artículo/Fuente</th>
+            </tr>
+        </thead>
+        <tbody id="dataTable">
+            <tr>
+                <td>Vigencia de las leyes</td>
+                <td>Después del octavo día de su publicación oficial, o desde el día que ellas determinen.</td>
+                <td>Art. 5°</td>
+            </tr>
+            <tr>
+                <td>Revisión de sentencia de capacidad restringida</td>
+                <td>No superior a tres años.</td>
+                <td>Art. 40</td>
+            </tr>
+            <tr>
+                <td>Publicación para cambios de prenombre o apellido</td>
+                <td>Una vez por mes, en el lapso de dos meses.</td>
+                <td>Art. 70</td>
+            </tr>
+            <tr>
+                <td>Oposición a cambios de prenombre o apellido</td>
+                <td>Dentro de los quince días hábiles contados desde la última publicación.</td>
+                <td>Art. 70</td>
+            </tr>
+            <tr>
+                <td>Restablecimiento de pluralidad de miembros en persona jurídica</td>
+                <td>Dentro de los tres meses (si la ley especial exige pluralidad).</td>
+                <td>Art. 163, inc. g)</td>
+            </tr>
+            <tr>
+                <td>Observación de rendición de cuentas</td>
+                <td>Dentro del plazo convenido, o dispuesto por ley, o en su defecto, treinta días de presentadas.</td>
+                <td>Art. 862</td>
+            </tr>
+            <tr>
+                <td>Observación de rendición de cuentas por errores (caducidad)</td>
+                <td>Dentro del plazo de un año de recibida.</td>
+                <td>Art. 862</td>
+            </tr>
+            <tr>
+                <td>Pago de saldo de rendición de cuentas aprobada</td>
+                <td>En el plazo convenido o dispuesto por ley, o en su defecto, diez días.</td>
+                <td>Art. 864</td>
+            </tr>
+            <tr>
+                <td>Conservación de libros, registros e instrumentos respaldatorios</td>
+                <td>Diez años (desde el último asiento, última anotación o su fecha).</td>
+                <td>Art. 328</td>
+            </tr>
+            <tr>
+                <td>Oposición de contrayentes a impedimento matrimonial</td>
+                <td>Dentro de los tres días siguientes a la notificación.</td>
+                <td>Art. 414</td>
+            </tr>
+            <tr>
+                <td>Vista al Ministerio Público en oposición matrimonial</td>
+                <td>Tres días.</td>
+                <td>Art. 414</td>
+            </tr>
+            <tr>
+                <td>Nulidad de actos sobre muebles no registrables (matrimonio)</td>
+                <td>Caducidad de seis meses de conocido el acto y no más allá de seis meses de la extinción del régimen matrimonial.</td>
+                <td>Art. 462</td>
+            </tr>
+            <tr>
+                <td>Plazo de atribución de hogar común (unión convivencial)</td>
+                <td>Máximo de dos años desde el cese de la convivencia.</td>
+                <td>Art. 526</td>
+            </tr>
+            <tr>
+                <td>Presentación de demanda de alimentos post-interpelación</td>
+                <td>Dentro de los seis meses de la interpelación fehaciente.</td>
+                <td>Art. 548</td>
+            </tr>
+            <tr>
+                <td>Plazo de guarda con fines de adopción</td>
+                <td>No puede exceder los seis meses.</td>
+                <td>Art. 614</td>
+            </tr>
+            <tr>
+                <td>Atribución de responsabilidad parental por juez (desacuerdos)</td>
+                <td>No puede exceder de dos años.</td>
+                <td>Art. 642</td>
+            </tr>
+            <tr>
+                <td>Delegación de ejercicio de responsabilidad parental</td>
+                <td>Máximo de un año, renovable por un período más.</td>
+                <td>Art. 643</td>
+            </tr>
+            <tr>
+                <td>Inventario judicial por progenitor sobreviviente</td>
+                <td>En los tres meses subsiguientes al fallecimiento de uno de los progenitores.</td>
+                <td>Art. 693</td>
+            </tr>
+            <tr>
+                <td>Acumulación de intereses al capital (anatocismo)</td>
+                <td>Periodicidad no inferior a seis meses (cláusula expresa).</td>
+                <td>Art. 770, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Notificación depósito extrajudicial (previa)</td>
+                <td>Previamente (del día, hora y lugar del depósito).</td>
+                <td>Art. 910, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Notificación depósito extrajudicial (posterior)</td>
+                <td>Dentro de las cuarenta y ocho horas hábiles de realizado.</td>
+                <td>Art. 910, inc. b)</td>
+            </tr>
+            <tr>
+                <td>Derecho del acreedor que retira depósito extrajudicial (caducidad)</td>
+                <td>Treinta días computados a partir del recibo con reserva.</td>
+                <td>Art. 912</td>
+            </tr>
+            <tr>
+                <td>Vigencia de contratos preliminares (promesas)</td>
+                <td>Un año, o el menor convenido (renovable).</td>
+                <td>Art. 994</td>
+            </tr>
+            <tr>
+                <td>Caducidad de garantía por defectos ocultos (inmuebles)</td>
+                <td>Tres años desde que la cosa fue recibida.</td>
+                <td>Art. 1055, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Caducidad de garantía por defectos ocultos (muebles)</td>
+                <td>Seis meses desde que la cosa fue recibida o puesta en funcionamiento.</td>
+                <td>Art. 1055, inc. b)</td>
+            </tr>
+            <tr>
+                <td>Plazo para el cumplimiento (cláusula resolutoria implícita)</td>
+                <td>No menor de quince días (excepto usos o índole de la prestación).</td>
+                <td>Art. 1088, inc. c)</td>
+            </tr>
+            <tr>
+                <td>Vigencia de ofertas por medios electrónicos</td>
+                <td>Período fijado por oferente o, en su defecto, todo el tiempo que permanezcan accesibles.</td>
+                <td>Art. 1108</td>
+            </tr>
+            <tr>
+                <td>Revocación de aceptación (contratos fuera de establecimiento/a distancia)</td>
+                <td>Diez días desde la celebración del contrato (o desde la entrega del bien, si es posterior).</td>
+                <td>Art. 1110</td>
+            </tr>
+            <tr>
+                <td>Notificación de revocación de aceptación</td>
+                <td>Dentro del plazo de diez días (computados según Art. 1110).</td>
+                <td>Art. 1112</td>
+            </tr>
+            <tr>
+                <td>Observación de factura (compraventa de cosas muebles)</td>
+                <td>Dentro de los diez días de recibida (se presume aceptada en su contenido).</td>
+                <td>Art. 1145</td>
+            </tr>
+            <tr>
+                <td>Entrega de la cosa (compraventa de cosas muebles)</td>
+                <td>Dentro de las veinticuatro horas de celebrado el contrato (excepto convención o usos).</td>
+                <td>Art. 1147</td>
+            </tr>
+            <tr>
+                <td>Revisión de mercadería (puesta a disposición)</td>
+                <td>Dentro de los diez días de puesta a disposición.</td>
+                <td>Art. 1149</td>
+            </tr>
+            <tr>
+                <td>Reclamo por falta o inadecuación (cosas en fardos/cubierta)</td>
+                <td>En los diez días inmediatos a la entrega.</td>
+                <td>Art. 1155</td>
+            </tr>
+            <tr>
+                <td>Plazo para aceptar (compraventa bajo condición suspensiva)</td>
+                <td>Diez días (excepto pacto o usos).</td>
+                <td>Art. 1161</td>
+            </tr>
+            <tr>
+                <td>Plazo de pactos agregados a la compraventa (inmuebles)</td>
+                <td>No más de cinco años.</td>
+                <td>Art. 1167</td>
+            </tr>
+            <tr>
+                <td>Plazo de pactos agregados a la compraventa (muebles)</td>
+                <td>No más de dos años.</td>
+                <td>Art. 1167</td>
+            </tr>
+            <tr>
+                <td>Plazo máximo de suministro (frutos/productos del suelo/subsuelo)</td>
+                <td>Veinte años.</td>
+                <td>Art. 1177</td>
+            </tr>
+            <tr>
+                <td>Plazo máximo de suministro (otros casos)</td>
+                <td>Diez años.</td>
+                <td>Art. 1177</td>
+            </tr>
+            <tr>
+                <td>Pago de precio en prestaciones singulares (suministro)</td>
+                <td>Dentro de los primeros diez días del mes calendario siguiente a la entrega.</td>
+                <td>Art. 1181, inc. c)</td>
+            </tr>
+            <tr>
+                <td>Duración de obligación de pacto de preferencia (suministro)</td>
+                <td>No exceda de tres años.</td>
+                <td>Art. 1182</td>
+            </tr>
+            <tr>
+                <td>Preaviso en suministro por tiempo indeterminado</td>
+                <td>No inferior a sesenta días.</td>
+                <td>Art. 1183</td>
+            </tr>
+            <tr>
+                <td>Plazo máximo de locación (habitacional)</td>
+                <td>Veinte años.</td>
+                <td>Art. 1197</td>
+            </tr>
+            <tr>
+                <td>Plazo máximo de locación (otros destinos)</td>
+                <td>Cincuenta años.</td>
+                <td>Art. 1197</td>
+            </tr>
+            <tr>
+                <td>Plazo mínimo legal de locación de inmueble</td>
+                <td>Dos años (excepto excepciones).</td>
+                <td>Art. 1198</td>
+            </tr>
+            <tr>
+                <td>Locación con muebles para turismo/descanso (presunción)</td>
+                <td>Si el plazo supera los tres meses, se presume no hecha con esos fines.</td>
+                <td>Art. 1199, inc. b)</td>
+            </tr>
+            <tr>
+                <td>Oposición del locador a sublocación</td>
+                <td>Dentro del plazo de diez días de notificado.</td>
+                <td>Art. 1214</td>
+            </tr>
+            <tr>
+                <td>Resolución de locación por falta de pago</td>
+                <td>Durante dos períodos consecutivos.</td>
+                <td>Art. 1219, inc. c)</td>
+            </tr>
+            <tr>
+                <td>Resolución anticipada del locatario (inmueble)</td>
+                <td>A los seis meses de contrato (indemnización: 1.5 meses de alquiler).</td>
+                <td>Art. 1221, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Resolución anticipada del locatario (después del primer año)</td>
+                <td>Después del primer año (indemnización: 1 mes de alquiler).</td>
+                <td>Art. 1221, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Intimación de pago (locación habitacional)</td>
+                <td>Plazo no inferior a diez días corridos.</td>
+                <td>Art. 1222</td>
+            </tr>
+            <tr>
+                <td>Ejecución de sentencia de desalojo</td>
+                <td>Plazo no menor a diez días.</td>
+                <td>Art. 1223</td>
+            </tr>
+            <tr>
+                <td>Inscripción de leasing (efectos contra terceros)</td>
+                <td>Dentro de los cinco días hábiles posteriores a la entrega del bien.</td>
+                <td>Art. 1234</td>
+            </tr>
+            <tr>
+                <td>Mantenimiento de inscripción de leasing (inmuebles)</td>
+                <td>Veinte años.</td>
+                <td>Art. 1234</td>
+            </tr>
+            <tr>
+                <td>Mantenimiento de inscripción de leasing (otros bienes)</td>
+                <td>Diez años.</td>
+                <td>Art. 1234</td>
+            </tr>
+            <tr>
+                <td>Eficacia legal de certificado de leasing sin inscripción</td>
+                <td>Hasta veinticuatro horas de expedido.</td>
+                <td>Art. 1235</td>
+            </tr>
+            <tr>
+                <td>Intimación por incumplimiento de leasing (menos de 1/4 pagado)</td>
+                <td>Vista por cinco días al tomador para desalojo.</td>
+                <td>Art. 1248, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Intimación por incumplimiento de leasing (1/4 a 3/4 pagado)</td>
+                <td>Plazo no menor de sesenta días para el pago. Luego, vista por cinco días para desalojo.</td>
+                <td>Art. 1248, inc. b)</td>
+            </tr>
+            <tr>
+                <td>Intimación por incumplimiento de leasing (más de 3/4 pagado)</td>
+                <td>Plazo de noventa días para el pago o ejercicio de opción. Luego, vista por cinco días para desalojo.</td>
+                <td>Art. 1248, inc. c)</td>
+            </tr>
+            <tr>
+                <td>Interpelación para regularización (leasing muebles)</td>
+                <td>No menor de cinco días.</td>
+                <td>Art. 1249, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Caducidad de responsabilidad por ruina (obra)</td>
+                <td>Dentro de los diez años de aceptada la obra.</td>
+                <td>Art. 1275</td>
+            </tr>
+            <tr>
+                <td>Acciones por pérdida parcial/avería (transporte)</td>
+                <td>Dentro de los cinco días posteriores a la recepción.</td>
+                <td>Art. 1315</td>
+            </tr>
+            <tr>
+                <td>No extensión de fianza general a nuevas obligaciones</td>
+                <td>Después de los cinco años de otorgada.</td>
+                <td>Art. 1578</td>
+            </tr>
+            <tr>
+                <td>Notificación de incumplimiento (cesión de contrato)</td>
+                <td>Dentro de los treinta días de producido.</td>
+                <td>Art. 1637</td>
+            </tr>
+            <tr>
+                <td>Periodicidad de rendición de cuentas (fiduciario)</td>
+                <td>No mayor a un año.</td>
+                <td>Art. 1675</td>
+            </tr>
+            <tr>
+                <td>Caducidad de promesa pública de recompensa sin plazo</td>
+                <td>Dentro de los seis meses del último acto de publicidad.</td>
+                <td>Art. 1804</td>
+            </tr>
+            <tr>
+                <td>Oposición a publicaciones (títulos valores en serie)</td>
+                <td>Dentro de los sesenta días.</td>
+                <td>Art. 1857</td>
+            </tr>
+            <tr>
+                <td>Emisión de certificado provisorio (títulos valores en serie)</td>
+                <td>Pasados sesenta días desde la última publicación.</td>
+                <td>Art. 1861</td>
+            </tr>
+            <tr>
+                <td>Canje de certificado provisorio por título definitivo</td>
+                <td>Transcurrido un año desde la entrega del certificado provisorio.</td>
+                <td>Art. 1865</td>
+            </tr>
+            <tr>
+                <td>Inicio de acción judicial por denunciante (títulos valores)</td>
+                <td>Dentro de los dos meses de la notificación por el emisor.</td>
+                <td>Art. 1866</td>
+            </tr>
+            <tr>
+                <td>Notificación de denuncia (libros de registro)</td>
+                <td>Dentro de las veinticuatro horas de conocido el hecho.</td>
+                <td>Art. 1876</td>
+            </tr>
+            <tr>
+                <td>Publicación de edictos (libros de registro)</td>
+                <td>Por cinco días.</td>
+                <td>Art. 1877</td>
+            </tr>
+            <tr>
+                <td>Presentación ante perito contador (libros de registro)</td>
+                <td>Dentro de los treinta días de la publicación de edictos.</td>
+                <td>Art. 1877</td>
+            </tr>
+            <tr>
+                <td>Prescripción adquisitiva breve (inmuebles)</td>
+                <td>Diez años.</td>
+                <td>Art. 1898</td>
+            </tr>
+            <tr>
+                <td>Prescripción adquisitiva breve (muebles hurtados o perdidos)</td>
+                <td>Dos años.</td>
+                <td>Art. 1898</td>
+            </tr>
+            <tr>
+                <td>Prescripción adquisitiva larga (sin justo título ni buena fe)</td>
+                <td>Veinte años.</td>
+                <td>Art. 1899</td>
+            </tr>
+            <tr>
+                <td>Prescripción adquisitiva larga (muebles registrables)</td>
+                <td>Diez años.</td>
+                <td>Art. 1899</td>
+            </tr>
+            <tr>
+                <td>Limitación de condiciones resolutorias al dominio</td>
+                <td>Diez años (se presume, aunque se fije un plazo mayor o incierto).</td>
+                <td>Art. 1965</td>
+            </tr>
+            <tr>
+                <td>Validez de cláusulas de inenajenabilidad (actos gratuitos)</td>
+                <td>No exceda de diez años.</td>
+                <td>Art. 1972</td>
+            </tr>
+            <tr>
+                <td>Plazo para convenio de suspensión de partición (condominio)</td>
+                <td>No exceda de diez años.</td>
+                <td>Art. 2000</td>
+            </tr>
+            <tr>
+                <td>Primera asamblea de consorcio (PH)</td>
+                <td>Dentro de los noventa días de cumplidos los dos años del reglamento o 50% de unidades ocupadas (lo que ocurra primero).</td>
+                <td>Art. 2066</td>
+            </tr>
+            <tr>
+                <td>Rendición de cuenta documentada (administrador PH)</td>
+                <td>Dentro de los sesenta días de la fecha de cierre del ejercicio financiero.</td>
+                <td>Art. 2067, inc. e)</td>
+            </tr>
+            <tr>
+                <td>Entrega de activos, libros y documentos (administrador PH - renuncia/remoción)</td>
+                <td>Dentro de los quince días hábiles.</td>
+                <td>Art. 2067, inc. j)</td>
+            </tr>
+            <tr>
+                <td>Notificación de reclamos administrativos/judiciales (administrador PH)</td>
+                <td>Inmediatamente, y en ningún caso después de las cuarenta y ocho horas hábiles.</td>
+                <td>Art. 2067, inc. k)</td>
+            </tr>
+            <tr>
+                <td>Expedición de certificado de deudas/créditos (administrador PH)</td>
+                <td>Dentro del plazo de tres días hábiles a pedido de parte.</td>
+                <td>Art. 2067, inc. l)</td>
+            </tr>
+            <tr>
+                <td>Plazo máximo de garantías reales</td>
+                <td>Diez años.</td>
+                <td>Art. 2195</td>
+            </tr>
+            <tr>
+                <td>Duración de la inscripción de hipoteca</td>
+                <td>Veinte años (si no se renueva).</td>
+                <td>Art. 2210</td>
+            </tr>
+            <tr>
+                <td>Plazo máximo de anticresis (inmuebles)</td>
+                <td>Diez años.</td>
+                <td>Art. 2214</td>
+            </tr>
+            <tr>
+                <td>Plazo máximo de anticresis (muebles registrables)</td>
+                <td>Cinco años.</td>
+                <td>Art. 2214</td>
+            </tr>
+            <tr>
+                <td>Duración de la inscripción de anticresis (inmuebles)</td>
+                <td>Veinte años (si no se renueva).</td>
+                <td>Art. 2218</td>
+            </tr>
+            <tr>
+                <td>Duración de la inscripción de anticresis (muebles registrables)</td>
+                <td>Diez años (si no se renueva).</td>
+                <td>Art. 2218</td>
+            </tr>
+            <tr>
+                <td>Anuncio de venta en subasta pública (prenda)</td>
+                <td>Diez días de anticipación.</td>
+                <td>Art. 2229</td>
+            </tr>
+            <tr>
+                <td>Caducidad del derecho de aceptar la herencia</td>
+                <td>Diez años de la apertura de la sucesión.</td>
+                <td>Art. 2288</td>
+            </tr>
+            <tr>
+                <td>Intimación a aceptar o renunciar la herencia</td>
+                <td>No menor de un mes ni mayor de tres meses (renovable una vez).</td>
+                <td>Art. 2289</td>
+            </tr>
+            <tr>
+                <td>Inventario por heredero con responsabilidad limitada</td>
+                <td>Tres meses desde intimación judicial.</td>
+                <td>Art. 2321, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Realización de inventario (proceso sucesorio)</td>
+                <td>Tres meses desde que los acreedores o legatarios intiman judicialmente.</td>
+                <td>Art. 2341</td>
+            </tr>
+            <tr>
+                <td>Rendición de cuentas (administrador de herencia)</td>
+                <td>Trimestralmente, o la periodicidad que el juez establezca.</td>
+                <td>Art. 2355</td>
+            </tr>
+            <tr>
+                <td>Suspensión de prescripción por interpelación fehaciente</td>
+                <td>Seis meses o el plazo menor que corresponda a la acción (por una sola vez).</td>
+                <td>Art. 2541</td>
+            </tr>
+            <tr>
+                <td>Reanudación de prescripción después de mediación</td>
+                <td>A partir de los veinte días desde que el acta de cierre esté a disposición.</td>
+                <td>Art. 2542</td>
+            </tr>
+            <tr>
+                <td>Dispensa de prescripción cumplida (ejercicio de acción)</td>
+                <td>Seis meses siguientes a la cesación de obstáculos.</td>
+                <td>Art. 2550</td>
+            </tr>
+            <tr>
+                <td>Dispensa de prescripción (incapaces sin representante)</td>
+                <td>Seis meses desde la cesación de la incapacidad o aceptación del cargo por el representante.</td>
+                <td>Art. 2550</td>
+            </tr>
+            <tr>
+                <td>Dispensa de prescripción (sucesiones vacantes sin curador)</td>
+                <td>Seis meses de haber aceptado el cargo.</td>
+                <td>Art. 2550</td>
+            </tr>
+            <tr>
+                <td>Plazo genérico de prescripción</td>
+                <td>Cinco años (excepto plazo diferente en legislación local).</td>
+                <td>Art. 2560</td>
+            </tr>
+            <tr>
+                <td>Prescripción de daños por agresiones sexuales a incapaces</td>
+                <td>Diez años (desde el cese de la incapacidad).</td>
+                <td>Art. 2561</td>
+            </tr>
+            <tr>
+                <td>Prescripción de indemnización por responsabilidad civil</td>
+                <td>Tres años.</td>
+                <td>Art. 2561</td>
+            </tr>
+            <tr>
+                <td>Prescripción de acción de nulidad del matrimonio</td>
+                <td>Diez años.</td>
+                <td>Art. 2562</td>
+            </tr>
+            <tr>
+                <td>Prescripción de acción de reclamación de filiación</td>
+                <td>Diez años.</td>
+                <td>Art. 2562</td>
+            </tr>
+            <tr>
+                <td>Prescripción de acción de impugnación de la filiación</td>
+                <td>Diez años.</td>
+                <td>Art. 2562</td>
+            </tr>
+            <tr>
+                <td>Prescripción de acción de petición de herencia</td>
+                <td>Diez años.</td>
+                <td>Art. 2562</td>
+            </tr>
+            <tr>
+                <td>Prescripción de nulidad relativa, revisión, inoponibilidad (vicios de la voluntad)</td>
+                <td>Dos años (desde que cesó la violencia o se conoció el error/dolo).</td>
+                <td>Art. 2563, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Prescripción de reclamo por vicios redhibitorios</td>
+                <td>Un año.</td>
+                <td>Art. 2564, inc. a)</td>
+            </tr>
+            <tr>
+                <td>Prescripción de acciones posesorias</td>
+                <td>Un año.</td>
+                <td>Art. 2564, inc. b)</td>
+            </tr>
+            <tr>
+                <td>Prescripción de reclamo contra constructor por ruina</td>
+                <td>Un año (desde que se produjo la ruina).</td>
+                <td>Art. 2564, inc. c)</td>
+            </tr>
+            <tr>
+                <td>Prescripción de reclamos de documentos endosables/al portador</td>
+                <td>Un año (desde el vencimiento de la obligación).</td>
+                <td>Art. 2564, inc. d)</td>
+            </tr>
+            <tr>
+                <td>Prescripción de sanciones (Ley 24.240)</td>
+                <td>Tres años.</td>
+                <td>Art. 50 (Ley 24.240)</td>
+            </tr>
+            <tr>
+                <td>Presentación al Registro Público (acto constitutivo de sociedad)</td>
+                <td>Dentro de los VEINTE (20) días del acto constitutivo.</td>
+                <td>Art. 6° (Ley 19.550)</td>
+            </tr>
+            <tr>
+                <td>Plazo para completar trámite de inscripción de sociedad</td>
+                <td>TREINTA (30) días adicionales.</td>
+                <td>Art. 6° (Ley 19.550)</td>
+            </tr>
+            <tr>
+                <td>Derecho de receso (subsanación en sociedades)</td>
+                <td>Dentro de los diez (10) días de quedar firme la decisión judicial.</td>
+                <td>Art. 25 (Ley 19.550)</td>
+            </tr>
+            <tr>
+                <td>Disolución de sociedad sin pacto de duración (efectos)</td>
+                <td>A los NOVENTA (90) días de la última notificación.</td>
+                <td>Art. 25 (Ley 19.550)</td>
+            </tr>
+            <tr>
+                <td>Dejar sin efecto disolución por cancelación oferta pública</td>
+                <td>Por resolución de asamblea extraordinaria reunida dentro de los SESENTA (60) días.</td>
+                <td>Art. 94 bis (Ley 19.550)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function filterTable() {
+            var input, filter, table, tr, td, i, j, txtValue;
+            input = document.getElementById("searchInput");
+            filter = input.value.toUpperCase();
+            table = document.getElementById("dataTable");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 0; i < tr.length; i++) {
+                let found = false;
+                for (j = 0; j < tr[i].getElementsByTagName("td").length; j++) {
+                    td = tr[i].getElementsByTagName("td")[j];
+                    if (td) {
+                        txtValue = td.textContent || td.innerText;
+                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                            found = true;
+                            break; 
+                        }
+                    }
+                }
+                if (found) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
