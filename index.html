@@ -1,719 +1,215 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Código Civil y Comercial de la Nación</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 20px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-        }
-        th, td {
-            border: 1px solid #ddd;
-            text-align: left;
-            padding: 12px;
-        }
-        th {
-            background-color: #4CAF50;
-            color: white;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-        tr:hover {
-            background-color: #ddd;
-        }
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .controls input[type="text"] {
-            flex-grow: 1;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            min-width: 200px;
-        }
-        .controls button {
-            padding: 10px 15px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        .controls button:hover {
-            background-color: #45a049;
-        }
-        @media print {
-            .controls {
-                display: none;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Código Civil y Comercial de la Nación · Guía de plazos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--ink:#27304a;--mute:#66708c;--line:#e3e7f1;--card:#fff;--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.lav{--a:#5b50c4;--b:#eeecfb}.sky{--a:#2c74b3;--b:#e6f1fb}.mint{--a:#22806356;--a:#237f64;--b:#e3f5ee}.peach{--a:#b8602a;--b:#fdefe4}.rose{--a:#b0436b;--b:#fce9f0}.sand{--a:#85701f;--b:#f6f1df}.slate{--a:#4f5d77;--b:#e9edf3}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{padding:52px 0 26px}
+.hero h1{font:600 clamp(2rem,5vw,3.3rem)/1.08 var(--serif);letter-spacing:-.01em;margin:0 0 12px;max-width:16ch}
+.hero p{margin:0;color:var(--mute);max-width:62ch;font-size:1.02rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.85rem}
+.stats b{font-family:var(--serif);font-size:1.15rem;margin-right:4px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,247,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:inherit;color:inherit}
+.search input:focus,.chip:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid #7b83e6;outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:600 .85rem var(--sans);cursor:pointer}
+.btn:hover{background:#eef0fa}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font:500 .8rem var(--sans);color:var(--mute);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--mute);font-size:.85rem;margin:18px 0 6px}
+.libro{margin:28px 0 40px}
+.libro>header{background:var(--b);border-radius:22px;padding:22px 26px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lk{font-weight:700;color:var(--a);font-size:.9rem}
+.libro h2{font:600 clamp(1.5rem,3.2vw,2.15rem)/1.15 var(--serif);margin:0;flex:1 1 300px}
+.n{background:var(--card);color:var(--a);border-radius:999px;padding:3px 11px;font-weight:700;font-size:.78rem}
+.titulos{display:grid;gap:14px;margin-top:14px}
+.titulo{background:var(--card);border:1px solid var(--line);border-radius:18px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;font:600 1.18rem/1.25 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 8px;flex:none}
+details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+summary .t{flex:1}
+summary .n{background:var(--b)}
+summary.hid{display:none}
+.tk,.ck,.sk{font-family:var(--sans);font-weight:700;color:var(--a);font-size:.85em;margin-right:4px}
+.in{padding:0 22px 20px}
+.cap{margin-top:16px}
+.cap h3{font:600 .98rem/1.3 var(--sans);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cap h4{font:600 .86rem/1.3 var(--sans);margin:14px 0 10px;padding-left:10px;border-left:3px solid var(--a);color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.plazo{background:#fbfcff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fig{font:600 1.6rem/1.1 var(--serif);color:var(--a)}
+.plazo h5{margin:0;font:600 .92rem/1.35 var(--sans)}
+.plazo p{margin:0;color:var(--mute);font-size:.86rem;flex:1}
+.art{align-self:flex-start;background:var(--b);color:var(--a);border-radius:8px;padding:2px 9px;font-weight:700;font-size:.75rem;margin-top:4px}
+.grid{align-items:start}
+.txt{display:flex;flex-direction:column;gap:6px}
+.orig{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.orig summary{display:inline-flex;font:600 .78rem var(--sans);color:var(--a);padding:2px 0;cursor:pointer}
+.orig summary::after{width:6px;height:6px;margin:0 0 3px 8px;border-width:0 2px 2px 0}
+.orig[open] summary::after{margin-bottom:-3px}
+.ot{background:var(--b);border-radius:10px;padding:10px 12px;margin-top:6px;font:400 .86rem/1.6 var(--serif);color:#2c3550;max-height:360px;overflow:auto}
+.ot p{margin:0 0 8px}.ot p:last-child{margin:0}
+mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
+.hint{color:var(--mute);font-size:.8rem;margin-top:8px}
+.empty{display:none;text-align:center;padding:60px 0;color:var(--mute)}
+.foot{color:var(--mute);font-size:.8rem;padding:10px 0 50px}
+@media print{.bar{display:none}.hero{padding:0}body{background:#fff}.titulo,.plazo{break-inside:avoid}}
+</style>
 </head>
 <body>
-
-    <h1>Código Civil y Comercial de la Nacion</h1>
-
-    <div class="controls">
-        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Buscar por concepto o plazo...">
-        <button onclick="window.print()">Imprimir</button>
-    </div>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Concepto/Acto</th>
-                <th>Plazo</th>
-                <th>Artículo/Fuente</th>
-            </tr>
-        </thead>
-        <tbody id="dataTable">
-            <tr>
-                <td>Vigencia de las leyes</td>
-                <td>Después del octavo día de su publicación oficial, o desde el día que ellas determinen.</td>
-                <td>Art. 5°</td>
-            </tr>
-            <tr>
-                <td>Revisión de sentencia de capacidad restringida</td>
-                <td>No superior a tres años.</td>
-                <td>Art. 40</td>
-            </tr>
-            <tr>
-                <td>Publicación para cambios de prenombre o apellido</td>
-                <td>Una vez por mes, en el lapso de dos meses.</td>
-                <td>Art. 70</td>
-            </tr>
-            <tr>
-                <td>Oposición a cambios de prenombre o apellido</td>
-                <td>Dentro de los quince días hábiles contados desde la última publicación.</td>
-                <td>Art. 70</td>
-            </tr>
-            <tr>
-                <td>Restablecimiento de pluralidad de miembros en persona jurídica</td>
-                <td>Dentro de los tres meses (si la ley especial exige pluralidad).</td>
-                <td>Art. 163, inc. g)</td>
-            </tr>
-            <tr>
-                <td>Observación de rendición de cuentas</td>
-                <td>Dentro del plazo convenido, o dispuesto por ley, o en su defecto, treinta días de presentadas.</td>
-                <td>Art. 862</td>
-            </tr>
-            <tr>
-                <td>Observación de rendición de cuentas por errores (caducidad)</td>
-                <td>Dentro del plazo de un año de recibida.</td>
-                <td>Art. 862</td>
-            </tr>
-            <tr>
-                <td>Pago de saldo de rendición de cuentas aprobada</td>
-                <td>En el plazo convenido o dispuesto por ley, o en su defecto, diez días.</td>
-                <td>Art. 864</td>
-            </tr>
-            <tr>
-                <td>Conservación de libros, registros e instrumentos respaldatorios</td>
-                <td>Diez años (desde el último asiento, última anotación o su fecha).</td>
-                <td>Art. 328</td>
-            </tr>
-            <tr>
-                <td>Oposición de contrayentes a impedimento matrimonial</td>
-                <td>Dentro de los tres días siguientes a la notificación.</td>
-                <td>Art. 414</td>
-            </tr>
-            <tr>
-                <td>Vista al Ministerio Público en oposición matrimonial</td>
-                <td>Tres días.</td>
-                <td>Art. 414</td>
-            </tr>
-            <tr>
-                <td>Nulidad de actos sobre muebles no registrables (matrimonio)</td>
-                <td>Caducidad de seis meses de conocido el acto y no más allá de seis meses de la extinción del régimen matrimonial.</td>
-                <td>Art. 462</td>
-            </tr>
-            <tr>
-                <td>Plazo de atribución de hogar común (unión convivencial)</td>
-                <td>Máximo de dos años desde el cese de la convivencia.</td>
-                <td>Art. 526</td>
-            </tr>
-            <tr>
-                <td>Presentación de demanda de alimentos post-interpelación</td>
-                <td>Dentro de los seis meses de la interpelación fehaciente.</td>
-                <td>Art. 548</td>
-            </tr>
-            <tr>
-                <td>Plazo de guarda con fines de adopción</td>
-                <td>No puede exceder los seis meses.</td>
-                <td>Art. 614</td>
-            </tr>
-            <tr>
-                <td>Atribución de responsabilidad parental por juez (desacuerdos)</td>
-                <td>No puede exceder de dos años.</td>
-                <td>Art. 642</td>
-            </tr>
-            <tr>
-                <td>Delegación de ejercicio de responsabilidad parental</td>
-                <td>Máximo de un año, renovable por un período más.</td>
-                <td>Art. 643</td>
-            </tr>
-            <tr>
-                <td>Inventario judicial por progenitor sobreviviente</td>
-                <td>En los tres meses subsiguientes al fallecimiento de uno de los progenitores.</td>
-                <td>Art. 693</td>
-            </tr>
-            <tr>
-                <td>Acumulación de intereses al capital (anatocismo)</td>
-                <td>Periodicidad no inferior a seis meses (cláusula expresa).</td>
-                <td>Art. 770, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Notificación depósito extrajudicial (previa)</td>
-                <td>Previamente (del día, hora y lugar del depósito).</td>
-                <td>Art. 910, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Notificación depósito extrajudicial (posterior)</td>
-                <td>Dentro de las cuarenta y ocho horas hábiles de realizado.</td>
-                <td>Art. 910, inc. b)</td>
-            </tr>
-            <tr>
-                <td>Derecho del acreedor que retira depósito extrajudicial (caducidad)</td>
-                <td>Treinta días computados a partir del recibo con reserva.</td>
-                <td>Art. 912</td>
-            </tr>
-            <tr>
-                <td>Vigencia de contratos preliminares (promesas)</td>
-                <td>Un año, o el menor convenido (renovable).</td>
-                <td>Art. 994</td>
-            </tr>
-            <tr>
-                <td>Caducidad de garantía por defectos ocultos (inmuebles)</td>
-                <td>Tres años desde que la cosa fue recibida.</td>
-                <td>Art. 1055, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Caducidad de garantía por defectos ocultos (muebles)</td>
-                <td>Seis meses desde que la cosa fue recibida o puesta en funcionamiento.</td>
-                <td>Art. 1055, inc. b)</td>
-            </tr>
-            <tr>
-                <td>Plazo para el cumplimiento (cláusula resolutoria implícita)</td>
-                <td>No menor de quince días (excepto usos o índole de la prestación).</td>
-                <td>Art. 1088, inc. c)</td>
-            </tr>
-            <tr>
-                <td>Vigencia de ofertas por medios electrónicos</td>
-                <td>Período fijado por oferente o, en su defecto, todo el tiempo que permanezcan accesibles.</td>
-                <td>Art. 1108</td>
-            </tr>
-            <tr>
-                <td>Revocación de aceptación (contratos fuera de establecimiento/a distancia)</td>
-                <td>Diez días desde la celebración del contrato (o desde la entrega del bien, si es posterior).</td>
-                <td>Art. 1110</td>
-            </tr>
-            <tr>
-                <td>Notificación de revocación de aceptación</td>
-                <td>Dentro del plazo de diez días (computados según Art. 1110).</td>
-                <td>Art. 1112</td>
-            </tr>
-            <tr>
-                <td>Observación de factura (compraventa de cosas muebles)</td>
-                <td>Dentro de los diez días de recibida (se presume aceptada en su contenido).</td>
-                <td>Art. 1145</td>
-            </tr>
-            <tr>
-                <td>Entrega de la cosa (compraventa de cosas muebles)</td>
-                <td>Dentro de las veinticuatro horas de celebrado el contrato (excepto convención o usos).</td>
-                <td>Art. 1147</td>
-            </tr>
-            <tr>
-                <td>Revisión de mercadería (puesta a disposición)</td>
-                <td>Dentro de los diez días de puesta a disposición.</td>
-                <td>Art. 1149</td>
-            </tr>
-            <tr>
-                <td>Reclamo por falta o inadecuación (cosas en fardos/cubierta)</td>
-                <td>En los diez días inmediatos a la entrega.</td>
-                <td>Art. 1155</td>
-            </tr>
-            <tr>
-                <td>Plazo para aceptar (compraventa bajo condición suspensiva)</td>
-                <td>Diez días (excepto pacto o usos).</td>
-                <td>Art. 1161</td>
-            </tr>
-            <tr>
-                <td>Plazo de pactos agregados a la compraventa (inmuebles)</td>
-                <td>No más de cinco años.</td>
-                <td>Art. 1167</td>
-            </tr>
-            <tr>
-                <td>Plazo de pactos agregados a la compraventa (muebles)</td>
-                <td>No más de dos años.</td>
-                <td>Art. 1167</td>
-            </tr>
-            <tr>
-                <td>Plazo máximo de suministro (frutos/productos del suelo/subsuelo)</td>
-                <td>Veinte años.</td>
-                <td>Art. 1177</td>
-            </tr>
-            <tr>
-                <td>Plazo máximo de suministro (otros casos)</td>
-                <td>Diez años.</td>
-                <td>Art. 1177</td>
-            </tr>
-            <tr>
-                <td>Pago de precio en prestaciones singulares (suministro)</td>
-                <td>Dentro de los primeros diez días del mes calendario siguiente a la entrega.</td>
-                <td>Art. 1181, inc. c)</td>
-            </tr>
-            <tr>
-                <td>Duración de obligación de pacto de preferencia (suministro)</td>
-                <td>No exceda de tres años.</td>
-                <td>Art. 1182</td>
-            </tr>
-            <tr>
-                <td>Preaviso en suministro por tiempo indeterminado</td>
-                <td>No inferior a sesenta días.</td>
-                <td>Art. 1183</td>
-            </tr>
-            <tr>
-                <td>Plazo máximo de locación (habitacional)</td>
-                <td>Veinte años.</td>
-                <td>Art. 1197</td>
-            </tr>
-            <tr>
-                <td>Plazo máximo de locación (otros destinos)</td>
-                <td>Cincuenta años.</td>
-                <td>Art. 1197</td>
-            </tr>
-            <tr>
-                <td>Plazo mínimo legal de locación de inmueble</td>
-                <td>Dos años (excepto excepciones).</td>
-                <td>Art. 1198</td>
-            </tr>
-            <tr>
-                <td>Locación con muebles para turismo/descanso (presunción)</td>
-                <td>Si el plazo supera los tres meses, se presume no hecha con esos fines.</td>
-                <td>Art. 1199, inc. b)</td>
-            </tr>
-            <tr>
-                <td>Oposición del locador a sublocación</td>
-                <td>Dentro del plazo de diez días de notificado.</td>
-                <td>Art. 1214</td>
-            </tr>
-            <tr>
-                <td>Resolución de locación por falta de pago</td>
-                <td>Durante dos períodos consecutivos.</td>
-                <td>Art. 1219, inc. c)</td>
-            </tr>
-            <tr>
-                <td>Resolución anticipada del locatario (inmueble)</td>
-                <td>A los seis meses de contrato (indemnización: 1.5 meses de alquiler).</td>
-                <td>Art. 1221, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Resolución anticipada del locatario (después del primer año)</td>
-                <td>Después del primer año (indemnización: 1 mes de alquiler).</td>
-                <td>Art. 1221, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Intimación de pago (locación habitacional)</td>
-                <td>Plazo no inferior a diez días corridos.</td>
-                <td>Art. 1222</td>
-            </tr>
-            <tr>
-                <td>Ejecución de sentencia de desalojo</td>
-                <td>Plazo no menor a diez días.</td>
-                <td>Art. 1223</td>
-            </tr>
-            <tr>
-                <td>Inscripción de leasing (efectos contra terceros)</td>
-                <td>Dentro de los cinco días hábiles posteriores a la entrega del bien.</td>
-                <td>Art. 1234</td>
-            </tr>
-            <tr>
-                <td>Mantenimiento de inscripción de leasing (inmuebles)</td>
-                <td>Veinte años.</td>
-                <td>Art. 1234</td>
-            </tr>
-            <tr>
-                <td>Mantenimiento de inscripción de leasing (otros bienes)</td>
-                <td>Diez años.</td>
-                <td>Art. 1234</td>
-            </tr>
-            <tr>
-                <td>Eficacia legal de certificado de leasing sin inscripción</td>
-                <td>Hasta veinticuatro horas de expedido.</td>
-                <td>Art. 1235</td>
-            </tr>
-            <tr>
-                <td>Intimación por incumplimiento de leasing (menos de 1/4 pagado)</td>
-                <td>Vista por cinco días al tomador para desalojo.</td>
-                <td>Art. 1248, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Intimación por incumplimiento de leasing (1/4 a 3/4 pagado)</td>
-                <td>Plazo no menor de sesenta días para el pago. Luego, vista por cinco días para desalojo.</td>
-                <td>Art. 1248, inc. b)</td>
-            </tr>
-            <tr>
-                <td>Intimación por incumplimiento de leasing (más de 3/4 pagado)</td>
-                <td>Plazo de noventa días para el pago o ejercicio de opción. Luego, vista por cinco días para desalojo.</td>
-                <td>Art. 1248, inc. c)</td>
-            </tr>
-            <tr>
-                <td>Interpelación para regularización (leasing muebles)</td>
-                <td>No menor de cinco días.</td>
-                <td>Art. 1249, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Caducidad de responsabilidad por ruina (obra)</td>
-                <td>Dentro de los diez años de aceptada la obra.</td>
-                <td>Art. 1275</td>
-            </tr>
-            <tr>
-                <td>Acciones por pérdida parcial/avería (transporte)</td>
-                <td>Dentro de los cinco días posteriores a la recepción.</td>
-                <td>Art. 1315</td>
-            </tr>
-            <tr>
-                <td>No extensión de fianza general a nuevas obligaciones</td>
-                <td>Después de los cinco años de otorgada.</td>
-                <td>Art. 1578</td>
-            </tr>
-            <tr>
-                <td>Notificación de incumplimiento (cesión de contrato)</td>
-                <td>Dentro de los treinta días de producido.</td>
-                <td>Art. 1637</td>
-            </tr>
-            <tr>
-                <td>Periodicidad de rendición de cuentas (fiduciario)</td>
-                <td>No mayor a un año.</td>
-                <td>Art. 1675</td>
-            </tr>
-            <tr>
-                <td>Caducidad de promesa pública de recompensa sin plazo</td>
-                <td>Dentro de los seis meses del último acto de publicidad.</td>
-                <td>Art. 1804</td>
-            </tr>
-            <tr>
-                <td>Oposición a publicaciones (títulos valores en serie)</td>
-                <td>Dentro de los sesenta días.</td>
-                <td>Art. 1857</td>
-            </tr>
-            <tr>
-                <td>Emisión de certificado provisorio (títulos valores en serie)</td>
-                <td>Pasados sesenta días desde la última publicación.</td>
-                <td>Art. 1861</td>
-            </tr>
-            <tr>
-                <td>Canje de certificado provisorio por título definitivo</td>
-                <td>Transcurrido un año desde la entrega del certificado provisorio.</td>
-                <td>Art. 1865</td>
-            </tr>
-            <tr>
-                <td>Inicio de acción judicial por denunciante (títulos valores)</td>
-                <td>Dentro de los dos meses de la notificación por el emisor.</td>
-                <td>Art. 1866</td>
-            </tr>
-            <tr>
-                <td>Notificación de denuncia (libros de registro)</td>
-                <td>Dentro de las veinticuatro horas de conocido el hecho.</td>
-                <td>Art. 1876</td>
-            </tr>
-            <tr>
-                <td>Publicación de edictos (libros de registro)</td>
-                <td>Por cinco días.</td>
-                <td>Art. 1877</td>
-            </tr>
-            <tr>
-                <td>Presentación ante perito contador (libros de registro)</td>
-                <td>Dentro de los treinta días de la publicación de edictos.</td>
-                <td>Art. 1877</td>
-            </tr>
-            <tr>
-                <td>Prescripción adquisitiva breve (inmuebles)</td>
-                <td>Diez años.</td>
-                <td>Art. 1898</td>
-            </tr>
-            <tr>
-                <td>Prescripción adquisitiva breve (muebles hurtados o perdidos)</td>
-                <td>Dos años.</td>
-                <td>Art. 1898</td>
-            </tr>
-            <tr>
-                <td>Prescripción adquisitiva larga (sin justo título ni buena fe)</td>
-                <td>Veinte años.</td>
-                <td>Art. 1899</td>
-            </tr>
-            <tr>
-                <td>Prescripción adquisitiva larga (muebles registrables)</td>
-                <td>Diez años.</td>
-                <td>Art. 1899</td>
-            </tr>
-            <tr>
-                <td>Limitación de condiciones resolutorias al dominio</td>
-                <td>Diez años (se presume, aunque se fije un plazo mayor o incierto).</td>
-                <td>Art. 1965</td>
-            </tr>
-            <tr>
-                <td>Validez de cláusulas de inenajenabilidad (actos gratuitos)</td>
-                <td>No exceda de diez años.</td>
-                <td>Art. 1972</td>
-            </tr>
-            <tr>
-                <td>Plazo para convenio de suspensión de partición (condominio)</td>
-                <td>No exceda de diez años.</td>
-                <td>Art. 2000</td>
-            </tr>
-            <tr>
-                <td>Primera asamblea de consorcio (PH)</td>
-                <td>Dentro de los noventa días de cumplidos los dos años del reglamento o 50% de unidades ocupadas (lo que ocurra primero).</td>
-                <td>Art. 2066</td>
-            </tr>
-            <tr>
-                <td>Rendición de cuenta documentada (administrador PH)</td>
-                <td>Dentro de los sesenta días de la fecha de cierre del ejercicio financiero.</td>
-                <td>Art. 2067, inc. e)</td>
-            </tr>
-            <tr>
-                <td>Entrega de activos, libros y documentos (administrador PH - renuncia/remoción)</td>
-                <td>Dentro de los quince días hábiles.</td>
-                <td>Art. 2067, inc. j)</td>
-            </tr>
-            <tr>
-                <td>Notificación de reclamos administrativos/judiciales (administrador PH)</td>
-                <td>Inmediatamente, y en ningún caso después de las cuarenta y ocho horas hábiles.</td>
-                <td>Art. 2067, inc. k)</td>
-            </tr>
-            <tr>
-                <td>Expedición de certificado de deudas/créditos (administrador PH)</td>
-                <td>Dentro del plazo de tres días hábiles a pedido de parte.</td>
-                <td>Art. 2067, inc. l)</td>
-            </tr>
-            <tr>
-                <td>Plazo máximo de garantías reales</td>
-                <td>Diez años.</td>
-                <td>Art. 2195</td>
-            </tr>
-            <tr>
-                <td>Duración de la inscripción de hipoteca</td>
-                <td>Veinte años (si no se renueva).</td>
-                <td>Art. 2210</td>
-            </tr>
-            <tr>
-                <td>Plazo máximo de anticresis (inmuebles)</td>
-                <td>Diez años.</td>
-                <td>Art. 2214</td>
-            </tr>
-            <tr>
-                <td>Plazo máximo de anticresis (muebles registrables)</td>
-                <td>Cinco años.</td>
-                <td>Art. 2214</td>
-            </tr>
-            <tr>
-                <td>Duración de la inscripción de anticresis (inmuebles)</td>
-                <td>Veinte años (si no se renueva).</td>
-                <td>Art. 2218</td>
-            </tr>
-            <tr>
-                <td>Duración de la inscripción de anticresis (muebles registrables)</td>
-                <td>Diez años (si no se renueva).</td>
-                <td>Art. 2218</td>
-            </tr>
-            <tr>
-                <td>Anuncio de venta en subasta pública (prenda)</td>
-                <td>Diez días de anticipación.</td>
-                <td>Art. 2229</td>
-            </tr>
-            <tr>
-                <td>Caducidad del derecho de aceptar la herencia</td>
-                <td>Diez años de la apertura de la sucesión.</td>
-                <td>Art. 2288</td>
-            </tr>
-            <tr>
-                <td>Intimación a aceptar o renunciar la herencia</td>
-                <td>No menor de un mes ni mayor de tres meses (renovable una vez).</td>
-                <td>Art. 2289</td>
-            </tr>
-            <tr>
-                <td>Inventario por heredero con responsabilidad limitada</td>
-                <td>Tres meses desde intimación judicial.</td>
-                <td>Art. 2321, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Realización de inventario (proceso sucesorio)</td>
-                <td>Tres meses desde que los acreedores o legatarios intiman judicialmente.</td>
-                <td>Art. 2341</td>
-            </tr>
-            <tr>
-                <td>Rendición de cuentas (administrador de herencia)</td>
-                <td>Trimestralmente, o la periodicidad que el juez establezca.</td>
-                <td>Art. 2355</td>
-            </tr>
-            <tr>
-                <td>Suspensión de prescripción por interpelación fehaciente</td>
-                <td>Seis meses o el plazo menor que corresponda a la acción (por una sola vez).</td>
-                <td>Art. 2541</td>
-            </tr>
-            <tr>
-                <td>Reanudación de prescripción después de mediación</td>
-                <td>A partir de los veinte días desde que el acta de cierre esté a disposición.</td>
-                <td>Art. 2542</td>
-            </tr>
-            <tr>
-                <td>Dispensa de prescripción cumplida (ejercicio de acción)</td>
-                <td>Seis meses siguientes a la cesación de obstáculos.</td>
-                <td>Art. 2550</td>
-            </tr>
-            <tr>
-                <td>Dispensa de prescripción (incapaces sin representante)</td>
-                <td>Seis meses desde la cesación de la incapacidad o aceptación del cargo por el representante.</td>
-                <td>Art. 2550</td>
-            </tr>
-            <tr>
-                <td>Dispensa de prescripción (sucesiones vacantes sin curador)</td>
-                <td>Seis meses de haber aceptado el cargo.</td>
-                <td>Art. 2550</td>
-            </tr>
-            <tr>
-                <td>Plazo genérico de prescripción</td>
-                <td>Cinco años (excepto plazo diferente en legislación local).</td>
-                <td>Art. 2560</td>
-            </tr>
-            <tr>
-                <td>Prescripción de daños por agresiones sexuales a incapaces</td>
-                <td>Diez años (desde el cese de la incapacidad).</td>
-                <td>Art. 2561</td>
-            </tr>
-            <tr>
-                <td>Prescripción de indemnización por responsabilidad civil</td>
-                <td>Tres años.</td>
-                <td>Art. 2561</td>
-            </tr>
-            <tr>
-                <td>Prescripción de acción de nulidad del matrimonio</td>
-                <td>Diez años.</td>
-                <td>Art. 2562</td>
-            </tr>
-            <tr>
-                <td>Prescripción de acción de reclamación de filiación</td>
-                <td>Diez años.</td>
-                <td>Art. 2562</td>
-            </tr>
-            <tr>
-                <td>Prescripción de acción de impugnación de la filiación</td>
-                <td>Diez años.</td>
-                <td>Art. 2562</td>
-            </tr>
-            <tr>
-                <td>Prescripción de acción de petición de herencia</td>
-                <td>Diez años.</td>
-                <td>Art. 2562</td>
-            </tr>
-            <tr>
-                <td>Prescripción de nulidad relativa, revisión, inoponibilidad (vicios de la voluntad)</td>
-                <td>Dos años (desde que cesó la violencia o se conoció el error/dolo).</td>
-                <td>Art. 2563, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Prescripción de reclamo por vicios redhibitorios</td>
-                <td>Un año.</td>
-                <td>Art. 2564, inc. a)</td>
-            </tr>
-            <tr>
-                <td>Prescripción de acciones posesorias</td>
-                <td>Un año.</td>
-                <td>Art. 2564, inc. b)</td>
-            </tr>
-            <tr>
-                <td>Prescripción de reclamo contra constructor por ruina</td>
-                <td>Un año (desde que se produjo la ruina).</td>
-                <td>Art. 2564, inc. c)</td>
-            </tr>
-            <tr>
-                <td>Prescripción de reclamos de documentos endosables/al portador</td>
-                <td>Un año (desde el vencimiento de la obligación).</td>
-                <td>Art. 2564, inc. d)</td>
-            </tr>
-            <tr>
-                <td>Prescripción de sanciones (Ley 24.240)</td>
-                <td>Tres años.</td>
-                <td>Art. 50 (Ley 24.240)</td>
-            </tr>
-            <tr>
-                <td>Presentación al Registro Público (acto constitutivo de sociedad)</td>
-                <td>Dentro de los VEINTE (20) días del acto constitutivo.</td>
-                <td>Art. 6° (Ley 19.550)</td>
-            </tr>
-            <tr>
-                <td>Plazo para completar trámite de inscripción de sociedad</td>
-                <td>TREINTA (30) días adicionales.</td>
-                <td>Art. 6° (Ley 19.550)</td>
-            </tr>
-            <tr>
-                <td>Derecho de receso (subsanación en sociedades)</td>
-                <td>Dentro de los diez (10) días de quedar firme la decisión judicial.</td>
-                <td>Art. 25 (Ley 19.550)</td>
-            </tr>
-            <tr>
-                <td>Disolución de sociedad sin pacto de duración (efectos)</td>
-                <td>A los NOVENTA (90) días de la última notificación.</td>
-                <td>Art. 25 (Ley 19.550)</td>
-            </tr>
-            <tr>
-                <td>Dejar sin efecto disolución por cancelación oferta pública</td>
-                <td>Por resolución de asamblea extraordinaria reunida dentro de los SESENTA (60) días.</td>
-                <td>Art. 94 bis (Ley 19.550)</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <script>
-        function filterTable() {
-            var input, filter, table, tr, td, i, j, txtValue;
-            input = document.getElementById("searchInput");
-            filter = input.value.toUpperCase();
-            table = document.getElementById("dataTable");
-            tr = table.getElementsByTagName("tr");
-
-            for (i = 0; i < tr.length; i++) {
-                let found = false;
-                for (j = 0; j < tr[i].getElementsByTagName("td").length; j++) {
-                    td = tr[i].getElementsByTagName("td")[j];
-                    if (td) {
-                        txtValue = td.textContent || td.innerText;
-                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                            found = true;
-                            break; 
-                        }
-                    }
-                }
-                if (found) {
-                    tr[i].style.display = "";
-                } else {
-                    tr[i].style.display = "none";
-                }
-            }
-        }
-    </script>
-
+<div class="wrap hero">
+<h1>Código Civil y Comercial de la Nación</h1>
+<p>Plazos del Código ordenados por Libro, Título, Capítulo y Sección, con el artículo que los establece. Datos contrastados con el texto de la Ley 26.994.</p>
+<div class="stats"><span><b>114</b>plazos</span><span><b>8</b>libros y anexos</span><span><b>27</b>títulos</span></div>
+</div>
+<div class="bar"><div class="wrap">
+<div class="row">
+<div class="search"><input id="q" type="search" placeholder="Buscá con tus palabras: ej. inquilino aviso diez días" aria-label="Buscar"></div>
+<button class="btn" id="open">Expandir títulos</button><button class="btn" id="close">Contraer títulos</button><button class="btn" id="orig">Mostrar textos originales</button><button class="btn" onclick="window.print()">Imprimir</button>
+</div>
+<div class="chips" role="group" aria-label="Filtrar por Libro"><button class="chip" data-l="" aria-pressed="true">Todos</button><button class="chip" data-l="l0">Título preliminar</button><button class="chip" data-l="l1">Libro Primero</button><button class="chip" data-l="l2">Libro Segundo</button><button class="chip" data-l="l3">Libro Tercero</button><button class="chip" data-l="l4">Libro Cuarto</button><button class="chip" data-l="l5">Libro Quinto</button><button class="chip" data-l="l6">Libro Sexto</button><button class="chip" data-l="l99">Anexo II</button></div>
+<div class="hint" id="hint">La búsqueda entiende varias palabras en cualquier orden, sinónimos (alquiler = locación) y números (10 = diez). También busca dentro del texto original.</div>
+</div></div>
+<main class="wrap">
+<div class="count" id="count"></div>
+<section class="libro slate" id="l0" data-l="l0"><header><h2>Título preliminar</h2><span class="n">1 plazos</span></header><div class="titulos"><details class="titulo" open><summary class="hid"></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 2</span> Ley</h3><div class="grid"><article class="plazo"><div class="fig">8 días</div><div class="txt"><h5>Vigencia de las leyes</h5><p>Después del octavo día de su publicación oficial, o desde el día que ellas determinen.</p><span class="art">Art. 5°</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 5°.- Vigencia. Las leyes rigen después del octavo día de su publicación oficial, o desde el día que ellas determinen.</p></div></details></div></article></div></div></div></details></div></section>
+<section class="libro lav" id="l1" data-l="l1"><header><span class="lk">Libro Primero</span><h2>Parte general</h2><span class="n">5 plazos</span></header><div class="titulos"><details class="titulo" open><summary><span class="t"><span class="tk">Título I</span> Persona humana</span><span class="n">3</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 2</span> Capacidad</h3><h4><span class="sk">Sección 3ª</span> Restricciones a la capacidad</h4><div class="grid"><article class="plazo"><div class="fig">3 años</div><div class="txt"><h5>Revisión de sentencia de capacidad restringida</h5><p>No superior a tres años.</p><span class="art">Art. 40</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 40.- Revisión. La revisión de la sentencia declarativa puede tener lugar en cualquier momento, a instancias del interesado. En el supuesto previsto en el artículo 32, la sentencia debe ser revisada por el juez en un plazo no superior a tres años, sobre la base de nuevos dictámenes interdisciplinarios y mediando la audiencia personal con el interesado. Es deber del Ministerio Público fiscalizar el cumplimiento efectivo de la revisión judicial a que refiere el párrafo primero e instar, en su caso, a que ésta se lleve a cabo si el juez no la hubiere efectuado en el plazo allí establecido.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 4</span> Nombre</h3><div class="grid"><article class="plazo"><div class="fig">2 meses</div><div class="txt"><h5>Publicación para cambios de prenombre o apellido</h5><p>Una vez por mes, en el lapso de dos meses.</p><span class="art">Art. 70</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 70.- Proceso. Todos los cambios de prenombre o apellido deben tramitar por el proceso más abreviado que prevea la ley local, con intervención del Ministerio Público. El pedido debe publicarse en el diario oficial una vez por mes, en el lapso de dos meses. Puede formularse oposición dentro de los quince días hábiles contados desde la última publicación. Debe requerirse información sobre medidas precautorias existentes respecto del interesado. La sentencia es oponible a terceros desde su inscripción en el Registro del Estado Civil y Capacidad de las Personas. Deben rectificarse todas las partidas, títulos y asientos registrales que sean necesarios.</p></div></details></div></article><article class="plazo"><div class="fig">15 días</div><div class="txt"><h5>Oposición a cambios de prenombre o apellido</h5><p>Dentro de los quince días hábiles contados desde la última publicación.</p><span class="art">Art. 70</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 70.- Proceso. Todos los cambios de prenombre o apellido deben tramitar por el proceso más abreviado que prevea la ley local, con intervención del Ministerio Público. El pedido debe publicarse en el diario oficial una vez por mes, en el lapso de dos meses. Puede formularse oposición dentro de los quince días hábiles contados desde la última publicación. Debe requerirse información sobre medidas precautorias existentes respecto del interesado. La sentencia es oponible a terceros desde su inscripción en el Registro del Estado Civil y Capacidad de las Personas. Deben rectificarse todas las partidas, títulos y asientos registrales que sean necesarios.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Ii</span> Persona jurídica</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 1</span> Parte general</h3><h4><span class="sk">Sección 3ª</span> Persona jurídica privada</h4><div class="grid"><article class="plazo"><div class="fig">3 meses</div><div class="txt"><h5>Restablecimiento de pluralidad de miembros en persona jurídica</h5><p>Dentro de los tres meses (si la ley especial exige pluralidad).</p><span class="art">Art. 163, inc. g)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 163.- Causales. La persona jurídica se disuelve por: a) la decisión de sus miembros adoptada por unanimidad o por la mayoría establecida por el estatuto o disposición especial; b) el cumplimiento de la condición resolutoria a la que el acto constitutivo subordinó su existencia; c) la consecución del objeto para el cual la persona jurídica se formó, o la imposibilidad sobreviviente de cumplirlo; d) el vencimiento del plazo; e) la declaración de quiebra; la disolución queda sin efecto si la quiebra concluye por avenimiento o se dispone la conversión del trámite en concurso preventivo, o si la ley especial prevé un régimen distinto; f) la fusión respecto de las personas jurídicas que se fusionan o la persona o personas jurídicas cuyo patrimonio es absorbido; y la escisión respecto de la persona jurídica que se divide y destina todo su patrimonio; g) la reducción a uno del número de miembros, si la ley especial exige pluralidad de ellos y ésta no es restablecida dentro de los tres meses; h) la denegatoria o revocación firmes de la autorización estatal para funcionar, cuando ésta sea requerida; i) el agotamiento de los bienes destinados a sostenerla; j) cualquier otra causa prevista en el estatuto o en otras disposiciones de este Título o de ley especial.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iv</span> Hechos y actos jurídicos</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 5</span> Actos jurídicos</h3><h4><span class="sk">Sección 7ª</span> Contabilidad y estados contables</h4><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Conservación de libros, registros e instrumentos respaldatorios</h5><p>Diez años (desde el último asiento, última anotación o su fecha).</p><span class="art">Art. 328</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 328.- Conservación. Excepto que leyes especiales establezcan plazos superiores, deben conservarse por diez años: a) los libros, contándose el plazo desde el último asiento; b) los demás registros, desde la fecha de la última anotación practicada sobre los mismos; c) los instrumentos respaldatorios, desde su fecha. Los herederos deben conservar los libros del causante y, en su caso, exhibirlos en la forma prevista en el artículo 331, hasta que se cumplan los plazos indicados anteriormente.</p></div></details></div></article></div></div></div></details></div></section>
+<section class="libro sky" id="l2" data-l="l2"><header><span class="lk">Libro Segundo</span><h2>Relaciones de familia</h2><span class="n">10 plazos</span></header><div class="titulos"><details class="titulo" open><summary><span class="t"><span class="tk">Título I</span> Matrimonio</span><span class="n">2</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 3</span> Oposición a la celebración del matrimonio</h3><div class="grid"><article class="plazo"><div class="fig">3 días</div><div class="txt"><h5>Oposición de contrayentes a impedimento matrimonial</h5><p>Dentro de los tres días siguientes a la notificación.</p><span class="art">Art. 414</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 414.- Procedimiento de la oposición. Deducida la oposición el oficial público la hace conocer a los contrayentes. Si alguno de ellos o ambos admite la existencia del impedimento legal, el oficial público lo hace constar en acta y no celebra el matrimonio. Si los contrayentes no lo reconocen, deben expresarlo ante el oficial público dentro de los tres días siguientes al de la notificación; éste levanta un acta, remite al juez competente copia autorizada de todo lo actuado con los documentos presentados y suspende la celebración del matrimonio. El juez competente debe sustanciar y decidir la oposición por el procedimiento más breve que prevea la ley local. Recibida la oposición, da vista por tres días al Ministerio Público. Resuelta la cuestión, el juez remite copia de la sentencia al oficial público.</p></div></details></div></article><article class="plazo"><div class="fig">3 días</div><div class="txt"><h5>Vista al Ministerio Público en oposición matrimonial</h5><p>Tres días.</p><span class="art">Art. 414</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 414.- Procedimiento de la oposición. Deducida la oposición el oficial público la hace conocer a los contrayentes. Si alguno de ellos o ambos admite la existencia del impedimento legal, el oficial público lo hace constar en acta y no celebra el matrimonio. Si los contrayentes no lo reconocen, deben expresarlo ante el oficial público dentro de los tres días siguientes al de la notificación; éste levanta un acta, remite al juez competente copia autorizada de todo lo actuado con los documentos presentados y suspende la celebración del matrimonio. El juez competente debe sustanciar y decidir la oposición por el procedimiento más breve que prevea la ley local. Recibida la oposición, da vista por tres días al Ministerio Público. Resuelta la cuestión, el juez remite copia de la sentencia al oficial público.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Ii</span> Régimen patrimonial del matrimonio</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 1</span> Disposiciones generales</h3><h4><span class="sk">Sección 3ª</span> Disposiciones comunes a todos los regímenes</h4><div class="grid"><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Nulidad de actos sobre muebles no registrables (matrimonio)</h5><p>Caducidad de seis meses de conocido el acto y no más allá de seis meses de la extinción del régimen matrimonial.</p><span class="art">Art. 462</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 462.- Cosas muebles no registrables. Los actos de administración y disposición a título oneroso de cosas muebles no registrables cuya tenencia ejerce individualmente uno de los cónyuges, celebrados por éste con terceros de buena fe, son válidos, excepto que se trate de los muebles indispensables del hogar o de los objetos destinados al uso personal del otro cónyuge o al ejercicio de su trabajo o profesión. En tales casos, el otro cónyuge puede demandar la nulidad dentro del plazo de caducidad de seis meses de haber conocido el acto y no más allá de seis meses de la extinción del régimen matrimonial.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iii</span> Uniones convivenciales</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 4</span> Cese de la convivencia. Efectos</h3><div class="grid"><article class="plazo"><div class="fig">2 años</div><div class="txt"><h5>Plazo de atribución de hogar común (unión convivencial)</h5><p>Máximo de dos años desde el cese de la convivencia.</p><span class="art">Art. 526</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 526.- Atribución del uso de la vivienda familiar. El uso del inmueble que fue sede de la unión convivencial puede ser atribuido a uno de los convivientes en los siguientes supuestos: a) si tiene a su cargo el cuidado de hijos menores de edad, con capacidad restringida, o con discapacidad; b) si acredita la extrema necesidad de una vivienda y la imposibilidad de procurársela en forma inmediata. El juez debe fijar el plazo de la atribución, el que no puede exceder de dos años a contarse desde el momento en que se produjo el cese de la convivencia, conforme a lo dispuesto en el artículo 523. A petición de parte interesada, el juez puede establecer: una renta compensatoria por el uso del inmueble a favor del conviviente a quien no se atribuye la vivienda; que el inmueble no sea enajenado durante el plazo previsto sin el acuerdo expreso de ambos; que el inmueble en condominio de los convivientes no sea partido ni liquidado. La decisión produce efectos frente a terceros a partir de su inscripción registral. Si se trata de un inmueble alquilado, el conviviente no locatario tiene derecho a continuar en la locación hasta el vencimiento del contrato, manteniéndose él obligado al pago y las garantías que primitivamente se constituyeron en el contrato. El derecho de atribución cesa en los mismos supuestos previstos en el artículo 445.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iv</span> Parentesco</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 2</span> Deberes y derechos de los parientes</h3><h4><span class="sk">Sección 1ª</span> Alimentos</h4><div class="grid"><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Presentación de demanda de alimentos post-interpelación</h5><p>Dentro de los seis meses de la interpelación fehaciente.</p><span class="art">Art. 548</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 548.- Retroactividad de la sentencia. Los alimentos se deben desde el día de la interposición de la demanda o desde la interpelación al obligado por medio fehaciente, siempre que la demanda se presente dentro de los seis meses de la interpelación.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título V</span> Filiación</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 6</span> Acciones de filiación. Disposiciones generales</h3><div class="grid"><article class="plazo"><div class="fig">Imprescriptible</div><div class="txt"><h5>Reclamación o impugnación de la filiación</h5><p>No se extingue por prescripción ni por renuncia; los derechos patrimoniales ya adquiridos sí prescriben.</p><span class="art">Art. 576</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 576.- Caracteres. El derecho a reclamar la filiación o de impugnarla no se extingue por prescripción ni por renuncia expresa o tácita, pero los derechos patrimoniales ya adquiridos están sujetos a prescripción.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Vi</span> Adopción</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 3</span> Guarda con fines de adopción</h3><div class="grid"><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Plazo de guarda con fines de adopción</h5><p>No puede exceder los seis meses.</p><span class="art">Art. 614</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 614.- Sentencia de guarda con fines de adopción. Cumplidas las medidas dispuestas en el artículo 613, el juez dicta la sentencia de guarda con fines de adopción. El plazo de guarda no puede exceder los seis meses.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Vii</span> Responsabilidad parental</span><span class="n">3</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 2</span> Titularidad y ejercicio de la responsabilidad parental</h3><div class="grid"><article class="plazo"><div class="fig">2 años</div><div class="txt"><h5>Atribución de responsabilidad parental por juez (desacuerdos)</h5><p>No puede exceder de dos años.</p><span class="art">Art. 642</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 642.- Desacuerdo. En caso de desacuerdo entre los progenitores, cualquiera de ellos puede acudir al juez competente, quien debe resolver por el procedimiento más breve previsto por la ley local, previa audiencia de los progenitores con intervención del Ministerio Público. Si los desacuerdos son reiterados o concurre cualquier otra causa que entorpece gravemente el ejercicio de la responsabilidad parental, el juez puede atribuirlo total o parcialmente a uno de los progenitores, o distribuir entre ellos sus funciones, por un plazo que no puede exceder de dos años. El juez también puede ordenar medidas de intervención interdisciplinaria y someter las discrepancias a mediación.</p></div></details></div></article><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Delegación de ejercicio de responsabilidad parental</h5><p>Máximo de un año, renovable por un período más.</p><span class="art">Art. 643</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 643.- Delegación del ejercicio. En el interés del hijo y por razones suficientemente justificadas, los progenitores pueden convenir que el ejercicio de la responsabilidad parental sea otorgado a un pariente, sin perjuicio de lo establecido en el artículo 674. El acuerdo con la persona que acepta la delegación debe ser homologado judicialmente, debiendo oírse necesariamente al hijo. Tiene un plazo máximo de un año, pudiendo renovarse judicialmente por razones debidamente fundadas, por un período más con participación de las partes involucradas. Los progenitores conservan la titularidad de la responsabilidad parental, y mantienen el derecho a supervisar la crianza y educación del hijo en función de sus posibilidades. Igual régimen es aplicable al hijo que sólo tiene un vínculo filial establecido.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 8</span> Representación, disposición y administración de los bienes del hijo menor de edad</h3><div class="grid"><article class="plazo"><div class="fig">3 meses</div><div class="txt"><h5>Inventario judicial por progenitor sobreviviente</h5><p>En los tres meses subsiguientes al fallecimiento de uno de los progenitores.</p><span class="art">Art. 693</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 693.- Obligación de realizar inventario. En los tres meses subsiguientes al fallecimiento de uno de los progenitores, el sobreviviente debe hacer inventario judicial de los bienes de los cónyuges o de los convivientes, y determinarse en él los bienes que correspondan al hijo, bajo pena de una multa pecuniaria a ser fijada por el juez a solicitud de parte interesada.</p></div></details></div></article></div></div></div></details></div></section>
+<section class="libro mint" id="l3" data-l="l3"><header><span class="lk">Libro Tercero</span><h2>Derechos personales</h2><span class="n">55 plazos</span></header><div class="titulos"><details class="titulo" open><summary><span class="t"><span class="tk">Título I</span> Obligaciones en general</span><span class="n">7</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 3</span> Clases de obligaciones</h3><h4><span class="sk">Sección 1ª</span> Obligaciones de dar</h4><div class="grid"><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Acumulación de intereses al capital (anatocismo)</h5><p>Periodicidad no inferior a seis meses (cláusula expresa).</p><span class="art">Art. 770, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 770.- Anatocismo. No se deben intereses de los intereses, excepto que: a) una cláusula expresa autorice la acumulación de los intereses al capital con una periodicidad no inferior a seis meses; b) la obligación se demande judicialmente; en este caso, la acumulación opera desde la fecha de la notificación de la demanda; c) la obligación se liquide judicialmente; en este caso, la capitalización se produce desde que el juez manda pagar la suma resultante y el deudor es moroso en hacerlo; d) otras disposiciones legales prevean la acumulación.</p></div></details></div></article></div><h4><span class="sk">Sección 11ª</span> Rendición de cuentas</h4><div class="grid"><article class="plazo"><div class="fig">30 días</div><div class="txt"><h5>Observación de rendición de cuentas</h5><p>Dentro del plazo convenido, o dispuesto por ley, o en su defecto, treinta días de presentadas.</p><span class="art">Art. 862</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 862.- Aprobación. La rendición de cuentas puede ser aprobada expresa o tácitamente. Hay aprobación tácita si no es observada en el plazo convenido o dispuesto por la ley o, en su defecto, en el de treinta días de presentadas en debida forma. Sin embargo, puede ser observada por errores de cálculo o de registración dentro del plazo de caducidad de un año de recibida.</p></div></details></div></article><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Observación de rendición de cuentas por errores (caducidad)</h5><p>Dentro del plazo de un año de recibida.</p><span class="art">Art. 862</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 862.- Aprobación. La rendición de cuentas puede ser aprobada expresa o tácitamente. Hay aprobación tácita si no es observada en el plazo convenido o dispuesto por la ley o, en su defecto, en el de treinta días de presentadas en debida forma. Sin embargo, puede ser observada por errores de cálculo o de registración dentro del plazo de caducidad de un año de recibida.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Pago de saldo de rendición de cuentas aprobada</h5><p>En el plazo convenido o dispuesto por ley, o en su defecto, diez días.</p><span class="art">Art. 864</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 864.- Saldos y documentos del interesado. Una vez aprobadas las cuentas: a) su saldo debe ser pagado en el plazo convenido o dispuesto por la ley o, en su defecto, en el de diez días; b) el obligado a rendirlas debe devolver al interesado los títulos y documentos que le hayan sido entregados, excepto las instrucciones de carácter personal.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 4</span> Pago</h3><h4><span class="sk">Sección 7ª</span> Pago por consignación</h4><div class="grid"><article class="plazo"><div class="fig">Previa</div><div class="txt"><h5>Notificación depósito extrajudicial (previa)</h5><p>Previamente (del día, hora y lugar del depósito).</p><span class="art">Art. 910, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 910.- Procedencia y trámite. Sin perjuicio de las disposiciones del Parágrafo 1°, el deudor de una suma de dinero puede optar por el trámite de consignación extrajudicial. A tal fin, debe depositar la suma adeudada ante un escribano de registro, a nombre y a disposición del acreedor, cumpliendo los siguientes recaudos: a) notificar previamente al acreedor, en forma fehaciente, del día, la hora y el lugar en que será efectuado el depósito; b) efectuar el depósito de la suma debida con más los intereses devengados hasta el día del depósito; este depósito debe ser notificado fehacientemente al acreedor por el escribano dentro de las cuarenta y ocho horas hábiles de realizado; si es imposible practicar la notificación, el deudor debe consignar judicialmente.</p></div></details></div></article><article class="plazo"><div class="fig">48 horas</div><div class="txt"><h5>Notificación depósito extrajudicial (posterior)</h5><p>Dentro de las cuarenta y ocho horas hábiles de realizado.</p><span class="art">Art. 910, inc. b)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 910.- Procedencia y trámite. Sin perjuicio de las disposiciones del Parágrafo 1°, el deudor de una suma de dinero puede optar por el trámite de consignación extrajudicial. A tal fin, debe depositar la suma adeudada ante un escribano de registro, a nombre y a disposición del acreedor, cumpliendo los siguientes recaudos: a) notificar previamente al acreedor, en forma fehaciente, del día, la hora y el lugar en que será efectuado el depósito; b) efectuar el depósito de la suma debida con más los intereses devengados hasta el día del depósito; este depósito debe ser notificado fehacientemente al acreedor por el escribano dentro de las cuarenta y ocho horas hábiles de realizado; si es imposible practicar la notificación, el deudor debe consignar judicialmente.</p></div></details></div></article><article class="plazo"><div class="fig">30 días</div><div class="txt"><h5>Derecho del acreedor que retira depósito extrajudicial (caducidad)</h5><p>Treinta días computados a partir del recibo con reserva.</p><span class="art">Art. 912</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 912.- Derechos del acreedor que retira el depósito. Si el acreedor retira lo depositado y rechaza el pago, puede reclamar judicialmente un importe mayor o considerarlo insuficiente o exigir la repetición de lo pagado por gastos y honorarios por considerar que no se encontraba en mora, o ambas cosas. En el recibo debe hacer reserva de su derecho, caso contrario se considera que el pago es liberatorio desde el día del depósito. Para demandar tiene un término de caducidad de treinta días computados a partir del recibo con reserva.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Ii</span> Contratos en general</span><span class="n">4</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 3</span> Formación del consentimiento</h3><h4><span class="sk">Sección 4ª</span> Contratos preliminares</h4><div class="grid"><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Vigencia de contratos preliminares (promesas)</h5><p>Un año, o el menor convenido (renovable).</p><span class="art">Art. 994</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 994.- Disposiciones generales. Los contratos preliminares deben contener el acuerdo sobre los elementos esenciales particulares que identifiquen el contrato futuro definitivo. El plazo de vigencia de las promesas previstas en esta Sección es de un año, o el menor que convengan las partes, quienes pueden renovarlo a su vencimiento.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 9</span> Efectos</h3><h4><span class="sk">Sección 4ª</span> Obligación de saneamiento</h4><div class="grid"><article class="plazo"><div class="fig">3 años</div><div class="txt"><h5>Caducidad de garantía por defectos ocultos (inmuebles)</h5><p>Tres años desde que la cosa fue recibida.</p><span class="art">Art. 1055, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1055.- Caducidad de la garantía por defectos ocultos. La responsabilidad por defectos ocultos caduca: a) si la cosa es inmueble, cuando transcurren tres años desde que la recibió; b) si la cosa es mueble, cuando transcurren seis meses desde que la recibió o puso en funcionamiento. Estos plazos pueden ser aumentados convencionalmente. La prescripción de la acción está sujeta a lo dispuesto en el Libro Sexto.</p></div></details></div></article><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Caducidad de garantía por defectos ocultos (muebles)</h5><p>Seis meses desde que la cosa fue recibida o puesta en funcionamiento.</p><span class="art">Art. 1055, inc. b)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1055.- Caducidad de la garantía por defectos ocultos. La responsabilidad por defectos ocultos caduca: a) si la cosa es inmueble, cuando transcurren tres años desde que la recibió; b) si la cosa es mueble, cuando transcurren seis meses desde que la recibió o puso en funcionamiento. Estos plazos pueden ser aumentados convencionalmente. La prescripción de la acción está sujeta a lo dispuesto en el Libro Sexto.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 13</span> Extinción, modificación y adecuación del contrato</h3><div class="grid"><article class="plazo"><div class="fig">15 días</div><div class="txt"><h5>Plazo para el cumplimiento (cláusula resolutoria implícita)</h5><p>No menor de quince días (excepto usos o índole de la prestación).</p><span class="art">Art. 1088, inc. c)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1088.- Presupuestos de la resolución por cláusula resolutoria implícita. La resolución por cláusula resolutoria implícita exige: a) un incumplimiento en los términos del artículo 1084. Si es parcial, debe privar sustancialmente de lo que razonablemente la parte tenía derecho a esperar en razón del contrato; b) que el deudor esté en mora; c) que el acreedor emplace al deudor, bajo apercibimiento expreso de la resolución total o parcial del contrato, a que cumpla en un plazo no menor de quince días, excepto que de los usos, o de la índole de la prestación, resulte la procedencia de uno menor. La resolución se produce de pleno derecho al vencimiento de dicho plazo. Dicho requerimiento no es necesario si ha vencido un plazo esencial para el cumplimiento, si la parte incumplidora ha manifestado su decisión de no cumplir, o si el cumplimiento resulta imposible. En tales casos, la resolución total o parcial del contrato se produce cuando el acreedor la declara y la comunicación es recibida por la otra parte.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iii</span> Contratos de consumo</span><span class="n">3</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 3</span> Modalidades especiales</h3><div class="grid"><article class="plazo"><div class="fig">Según oferta</div><div class="txt"><h5>Vigencia de ofertas por medios electrónicos</h5><p>Período fijado por oferente o, en su defecto, todo el tiempo que permanezcan accesibles.</p><span class="art">Art. 1108</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1108.- Ofertas por medios electrónicos. Las ofertas de contratación por medios electrónicos o similares deben tener vigencia durante el período que fije el oferente o, en su defecto, durante todo el tiempo que permanezcan accesibles al destinatario. El oferente debe confirmar por vía electrónica y sin demora la llegada de la aceptación.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Revocación de la aceptación (contratos fuera del establecimiento y a distancia)</h5><p>Diez días computados desde la celebración del contrato. Si la aceptación es posterior a la entrega del bien, el plazo corre desde la aceptación. Si vence en día inhábil, se prorroga al primer día hábil siguiente.</p><span class="art">Art. 1110</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1110.- Revocación. En los contratos celebrados fuera de los establecimientos comerciales y a distancia, el consumidor tiene el derecho irrenunciable de revocar la aceptación dentro de los diez días computados a partir de la celebración del contrato. Si la aceptación es posterior a la entrega del bien, el plazo debe comenzar a correr desde que esta última se produce. Si el plazo vence en día inhábil, se prorroga hasta el primer día hábil siguiente. Las cláusulas, pactos o cualquier modalidad aceptada por el consumidor durante este período que tengan por resultado la imposibilidad de ejercer el derecho de revocación se tienen por no escritos.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Notificación de revocación de aceptación</h5><p>Dentro del plazo de diez días (computados según Art. 1110).</p><span class="art">Art. 1112</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1112.- Forma y plazo para notificar la revocación. La revocación debe ser notificada al proveedor por escrito o medios electrónicos o similares, o mediante la devolución de la cosa dentro del plazo de diez días computados conforme a lo previsto en el artículo 1110.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iv</span> Contratos en particular</span><span class="n">33</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 1</span> Compraventa</h3><h4><span class="sk">Sección 6ª</span> Compraventa de cosas muebles</h4><div class="grid"><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Observación de factura (compraventa de cosas muebles)</h5><p>Dentro de los diez días de recibida (se presume aceptada en su contenido).</p><span class="art">Art. 1145</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1145.- Entrega de factura. El vendedor debe entregar al comprador una factura que describa la cosa vendida, su precio, o la parte de éste que ha sido pagada y los demás términos de la venta. Si la factura no indica plazo para el pago del precio se presume que la venta es de contado. La factura no observada dentro de los diez días de recibida se presume aceptada en todo su contenido. Excepto disposición legal, si es de uso no emitir factura, el vendedor debe entregar un documento que acredite la venta.</p></div></details></div></article><article class="plazo"><div class="fig">24 horas</div><div class="txt"><h5>Entrega de la cosa (compraventa de cosas muebles)</h5><p>Dentro de las veinticuatro horas de celebrado el contrato (excepto convención o usos).</p><span class="art">Art. 1147</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1147.- Plazo para la entrega de la cosa. La entrega debe hacerse dentro de las veinticuatro horas de celebrado el contrato, excepto que de la convención o los usos resulte otro plazo.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Conformidad del comprador tras la puesta a disposición de la mercadería</h5><p>Dentro de los diez días de retirada la mercadería, el comprador puede revisarla y expresar su no conformidad.</p><span class="art">Art. 1149</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1149.- Puesta a disposición de las cosas vendidas. Endoso de mercaderías en tránsito. Las partes pueden pactar que la puesta a disposición de la mercadería vendida en lugar cierto y en forma incondicional tenga los efectos de la entrega, sin perjuicio de los derechos del comprador de revisarla y expresar su no conformidad dentro de los diez días de retirada. También pueden pactar que la entrega de la mercadería en tránsito tenga lugar por el simple consentimiento de las partes materializado en la cesión o el endoso de los documentos de transporte desde la fecha de su cesión o endoso.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Reclamo por falta o inadecuación (cosas en fardos/cubierta)</h5><p>En los diez días inmediatos a la entrega.</p><span class="art">Art. 1155</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1155.- Cosas que se entregan en fardos o bajo cubierta. Si las cosas muebles se entregan en fardo o bajo cubierta que impiden su examen y reconocimiento, el comprador puede reclamar en los diez días inmediatos a la entrega, cualquier falta en la cantidad o la inadecuación de las cosas al contrato. El vendedor puede exigir que en el acto de la entrega se haga el reconocimiento íntegro de la cantidad y de la adecuación de las cosas entregadas al contrato, y en ese caso no hay lugar a reclamos después de recibidas.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Plazo para aceptar (compraventa bajo condición suspensiva)</h5><p>Diez días (excepto pacto o usos).</p><span class="art">Art. 1160</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1160.- Compraventas sujetas a condición suspensiva. La compraventa está sujeta a la condición suspensiva de la aceptación de la cosa por el comprador si: a) el comprador se reserva la facultad de probar la cosa; b) la compraventa se conviene o es, de acuerdo con los usos, “a satisfacción del comprador”. El plazo para aceptar es de diez días, excepto que otro se haya pactado o emane de los usos. La cosa se considera aceptada y el contrato se juzga concluido cuando el comprador paga el precio sin reserva o deja transcurrir el plazo sin pronunciarse.</p></div></details></div></article></div><h4><span class="sk">Sección 7ª</span> Algunas cláusulas que pueden ser agregadas al contrato de compraventa</h4><div class="grid"><article class="plazo"><div class="fig">5 años</div><div class="txt"><h5>Plazo de pactos agregados a la compraventa (inmuebles)</h5><p>No más de cinco años.</p><span class="art">Art. 1167</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1167.- Plazos. Los pactos regulados en los artículos precedentes pueden ser convenidos por un plazo que no exceda de cinco años si se trata de cosas inmuebles, y de dos años si se trata de cosas muebles, contados desde la celebración del contrato. Si las partes convienen un plazo mayor se reduce al máximo legal. El plazo establecido por la ley es perentorio e improrrogable.</p></div></details></div></article><article class="plazo"><div class="fig">2 años</div><div class="txt"><h5>Plazo de pactos agregados a la compraventa (muebles)</h5><p>No más de dos años.</p><span class="art">Art. 1167</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1167.- Plazos. Los pactos regulados en los artículos precedentes pueden ser convenidos por un plazo que no exceda de cinco años si se trata de cosas inmuebles, y de dos años si se trata de cosas muebles, contados desde la celebración del contrato. Si las partes convienen un plazo mayor se reduce al máximo legal. El plazo establecido por la ley es perentorio e improrrogable.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 3</span> Suministro</h3><div class="grid"><article class="plazo"><div class="fig">20 años</div><div class="txt"><h5>Plazo máximo de suministro (frutos/productos del suelo/subsuelo)</h5><p>Veinte años.</p><span class="art">Art. 1177</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1177.- Plazo máximo. El contrato de suministro puede ser convenido por un plazo máximo de veinte años, si se trata de frutos o productos del suelo o del subsuelo, con proceso de elaboración o sin él, y de diez años en los demás casos. El plazo máximo se computa a partir de la primera entrega ordinaria.</p></div></details></div></article><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Plazo máximo de suministro (otros casos)</h5><p>Diez años.</p><span class="art">Art. 1177</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1177.- Plazo máximo. El contrato de suministro puede ser convenido por un plazo máximo de veinte años, si se trata de frutos o productos del suelo o del subsuelo, con proceso de elaboración o sin él, y de diez años en los demás casos. El plazo máximo se computa a partir de la primera entrega ordinaria.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Pago de precio en prestaciones singulares (suministro)</h5><p>Dentro de los primeros diez días del mes calendario siguiente a la entrega.</p><span class="art">Art. 1181, inc. c)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1181.- Precio. A falta de convención o uso en contrario, en las prestaciones singulares, el precio: a) se determina según el precio de prestaciones similares que el suministrante efectúe en el tiempo y lugar de cada entrega, si la prestación es de aquellas que hacen a su giro ordinario de negocios o modo de vida; b) en su defecto, se determina por el valor corriente de plaza en la fecha y lugar de cada entrega; c) debe ser pagado dentro de los primeros diez días del mes calendario siguiente a aquel en que ocurrió la entrega.</p></div></details></div></article><article class="plazo"><div class="fig">3 años</div><div class="txt"><h5>Duración de obligación de pacto de preferencia (suministro)</h5><p>No exceda de tres años.</p><span class="art">Art. 1182</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1182.- Pacto de preferencia. El pacto mediante el cual una de las partes se obliga a dar preferencia a la otra en la celebración de un contrato sucesivo relativo al mismo o similar objeto, es válido siempre que la duración de la obligación no exceda de tres años. La parte que desee contratar con terceros el reemplazo total o parcial del suministro cuyo plazo ha expirado o expirará en fecha próxima, debe dar aviso a la otra de las condiciones en que proyecta contratar con terceros, en la forma y condiciones pactadas en el contrato. La otra parte debe hacer uso de la preferencia, haciéndolo saber según lo acordado. A falta de estipulación en el contrato, se aplican la forma y condiciones de uso. En su defecto, una parte debe notificar por medio fehaciente las condiciones del nuevo contrato con una antelación de treinta días a su terminación y la otra debe hacer saber por igual medio si utilizará el pacto de preferencia dentro de los quince días de recibida la notificación. En caso de silencio de ésta, expira su derecho de preferencia.</p></div></details></div></article><article class="plazo"><div class="fig">60 días</div><div class="txt"><h5>Preaviso en suministro por tiempo indeterminado</h5><p>No inferior a sesenta días.</p><span class="art">Art. 1183</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1183.- Contrato por tiempo indeterminado. Si la duración del suministro no ha sido establecida expresamente, cualquiera de las partes puede resolverlo, dando aviso previo en las condiciones pactadas. De no existir pacto se aplican los usos. En su defecto, el aviso debe cursarse en un término razonable según las circunstancias y la naturaleza del suministro, que en ningún caso puede ser inferior a sesenta días.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 4</span> Locación</h3><h4><span class="sk">Sección 3ª</span> Tiempo de la locación</h4><div class="grid"><article class="plazo"><div class="fig">20 años</div><div class="txt"><h5>Plazo máximo de locación (habitacional)</h5><p>Veinte años.</p><span class="art">Art. 1197</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1197.- Plazo máximo. El tiempo de la locación, cualquiera sea su objeto, no puede exceder de veinte años para el destino habitacional y cincuenta años para los otros destinos. El contrato es renovable expresamente por un lapso que no exceda de los máximos previstos contados desde su inicio.</p></div></details></div></article><article class="plazo"><div class="fig">50 años</div><div class="txt"><h5>Plazo máximo de locación (otros destinos)</h5><p>Cincuenta años.</p><span class="art">Art. 1197</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1197.- Plazo máximo. El tiempo de la locación, cualquiera sea su objeto, no puede exceder de veinte años para el destino habitacional y cincuenta años para los otros destinos. El contrato es renovable expresamente por un lapso que no exceda de los máximos previstos contados desde su inicio.</p></div></details></div></article><article class="plazo"><div class="fig">2 o 3 años</div><div class="txt"><h5>Plazo supletorio de la locación (si no se pactó plazo)</h5><p>Vivienda permanente: dos años. Restantes destinos: tres años. Locación temporal: lo que establezcan los usos y costumbres del lugar.</p><span class="art">Art. 1198</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1198.- Plazo de la locación de inmueble. El plazo de las locaciones con cualquier destino será el que las partes hayan establecido. En caso que no se haya establecido plazo, (i) en los casos de locación temporal, se estará al que establezcan los usos y costumbres del lugar donde se asiente el inmueble locado, (ii) en los contratos de locación con destino a vivienda permanente, con o sin muebles, será de dos (2) años y (iii) para los restantes destinos será de tres (3) años. (Artículo sustituido por art. 256 del Decreto N° 70/2023 B.O. 21/12/2023)</p></div></details></div></article></div><h4><span class="sk">Sección 5ª</span> Cesión y sublocación</h4><div class="grid"><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Oposición del locador a sublocación</h5><p>Dentro del plazo de diez días de notificado.</p><span class="art">Art. 1214</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1214.- Sublocación. El locatario puede dar en sublocación parte de la cosa locada, si no hay pacto en contrario. Para ello debe comunicar al locador, por medio fehaciente, su intención de sublocar e indicarle el nombre y domicilio de la persona con quien se propone contratar, y el destino que el sublocatario asignará a la cosa. El locador sólo puede oponerse por medio fehaciente, dentro del plazo de diez días de notificado. El silencio del locador importa su conformidad con la sublocación propuesta. La sublocación contratada pese la oposición del locador, o con apartamiento de los términos que se le comunicaron, viola la prohibición de variar el destino de la cosa locada.</p></div></details></div></article></div><h4><span class="sk">Sección 6ª</span> Extinción</h4><div class="grid"><article class="plazo"><div class="fig">2 períodos</div><div class="txt"><h5>Resolución de locación por falta de pago</h5><p>Durante dos períodos consecutivos.</p><span class="art">Art. 1219, inc. c)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1219.- Resolución imputable al locatario. El locador puede resolver el contrato: a) por cambio de destino o uso irregular en los términos del artículo 1205; b) por falta de conservación de la cosa locada, o su abandono sin dejar quien haga sus veces; c) por falta de pago de la prestación dineraria convenida, durante dos períodos consecutivos. d) por cualquier causa fijada en el contrato. (Inciso incorporado por art. 260 del Decreto N° 70/2023 B.O. 21/12/2023)</p></div></details></div></article><article class="plazo"><div class="fig">10 % del canon</div><div class="txt"><h5>Resolución anticipada por el locatario</h5><p>En cualquier momento, abonando el 10 % del saldo del canon locativo futuro, calculado desde la notificación hasta la fecha de finalización pactada.</p><span class="art">Art. 1221</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1221.- Resolución anticipada. El locatario podrá, en cualquier momento, resolver la contratación abonando el equivalente al diez por ciento (10%) del saldo del canon locativo futuro, calculado desde la fecha de la notificación de la rescisión hasta la fecha de finalización pactada en el contrato. (Artículo sustituido por art. 262 del Decreto N° 70/2023 B.O. 21/12/2023)</p></div></details></div></article></div><h4><span class="sk">Sección 7ª</span> Efectos de la extinción</h4><div class="grid"><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Intimación de pago (locación habitacional)</h5><p>Plazo no inferior a diez días corridos.</p><span class="art">Art. 1222</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1222.- Intimación de pago y desalojo de viviendas. Si el destino es habitacional, previamente a la demanda de desalojo por falta de pago de alquileres, el locador debe intimar fehacientemente al locatario al pago de la cantidad debida, otorgando para ello un plazo que nunca debe ser inferior a diez (10) días corridos contados a partir de la recepción de la intimación, especificando el lugar de pago. La notificación remitida al domicilio denunciado en el contrato por el locatario se tiene por válida, aun si éste se negara a recibirla o no pudiese perfeccionarse por motivos imputables al mismo. Cumplido el plazo previsto en el primer párrafo de este artículo, o habiéndose verificado la extinción de la locación por cualquier motivo, el locatario debe restituir la tenencia del inmueble locado. Ante el incumplimiento del locatario, el locador puede iniciar la acción judicial de desalojo, la que debe sustanciarse por el proceso previsto al efecto en cada jurisdicción y en caso de no prever un procedimiento especial, el más abreviado que establezcan sus leyes procesales o especiales. En ningún caso el locador puede negarse a recibir las llaves del inmueble o condicionar la misma, sin perjuicio de la reserva por las obligaciones pendientes a cargo del locatario. En caso de negativa o silencio frente al requerimiento por parte del inquilino a efectos de que se le reciba la llave del inmueble, éste puede realizar la consignación judicial de las mismas, siendo los gastos y costas a cargo del locador. En ningún caso se adeudarán alquileres ni ningún tipo de obligación accesoria a partir del día de la notificación fehaciente realizada al locador a efectos de que reciba las llaves del inmueble, siempre que el locatario efectúe la consignación judicial dentro de los diez (10) días hábiles siguientes a la misma, o desde que le fuera notificado al locador el depósito judicial de la llave si la consignación se hubiese iniciado después del vencimiento de dicho plazo. (Artículo sustituido por art. 11 de la Ley Nº 27.551 B.O. 30/6/2020. Vigencia: a partir del día siguiente al de su publicación en el Boletín Oficial de la República Argentina y serán aplicables para los contratos que se celebren a partir de su entrada en vigencia. Ley N° 27.551 abrogada por art. 249 del Decreto N° 70/2023 B.O. 27/12/2023)</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Ejecución de sentencia de desalojo</h5><p>Plazo no menor a diez días.</p><span class="art">Art. 1223</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1223.- Desalojo. Al extinguirse la locación debe restituirse la tenencia de la cosa locada. El procedimiento previsto en este Código para la cláusula resolutoria implícita no se aplica a la demanda de desalojo por las causas de los artículos 1217 y 1219, inciso c). El plazo de ejecución de la sentencia de desalojo no puede ser menor a diez días.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 5</span> Leasing</h3><div class="grid"><article class="plazo"><div class="fig">5 días</div><div class="txt"><h5>Inscripción de leasing (efectos contra terceros)</h5><p>Dentro de los cinco días hábiles posteriores a la entrega del bien.</p><span class="art">Art. 1234</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1234.- Forma e inscripción. El leasing debe instrumentarse en escritura pública si tiene como objeto inmuebles, buques o aeronaves. En los demás casos puede celebrarse por instrumento público o privado. A los efectos de su oponibilidad frente a terceros, el contrato debe inscribirse en el registro que corresponda según la naturaleza de la cosa que constituye su objeto. La inscripción en el registro puede efectuarse a partir de la celebración del contrato de leasing, y con prescindencia de la fecha en que corresponda hacer entrega de la cosa objeto de la prestación comprometida. Para que produzca efectos contra terceros desde la entrega del bien objeto del leasing, la inscripción debe solicitarse dentro de los cinco días hábiles posteriores. Pasado ese término, produce ese efecto desde que el contrato se presente para su registración. Si se trata de cosas muebles no registrables o de un software, deben inscribirse en el Registro de Créditos Prendarios del lugar donde la cosa se encuentre o, en su caso, donde ésta o el software se deba poner a disposición del tomador. En el caso de inmuebles, la inscripción se mantiene por el plazo de veinte años; en los demás bienes se mantiene por diez años. En ambos casos puede renovarse antes de su vencimiento, por rogación del dador u orden judicial.</p></div></details></div></article><article class="plazo"><div class="fig">20 años</div><div class="txt"><h5>Mantenimiento de inscripción de leasing (inmuebles)</h5><p>Veinte años.</p><span class="art">Art. 1234</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1234.- Forma e inscripción. El leasing debe instrumentarse en escritura pública si tiene como objeto inmuebles, buques o aeronaves. En los demás casos puede celebrarse por instrumento público o privado. A los efectos de su oponibilidad frente a terceros, el contrato debe inscribirse en el registro que corresponda según la naturaleza de la cosa que constituye su objeto. La inscripción en el registro puede efectuarse a partir de la celebración del contrato de leasing, y con prescindencia de la fecha en que corresponda hacer entrega de la cosa objeto de la prestación comprometida. Para que produzca efectos contra terceros desde la entrega del bien objeto del leasing, la inscripción debe solicitarse dentro de los cinco días hábiles posteriores. Pasado ese término, produce ese efecto desde que el contrato se presente para su registración. Si se trata de cosas muebles no registrables o de un software, deben inscribirse en el Registro de Créditos Prendarios del lugar donde la cosa se encuentre o, en su caso, donde ésta o el software se deba poner a disposición del tomador. En el caso de inmuebles, la inscripción se mantiene por el plazo de veinte años; en los demás bienes se mantiene por diez años. En ambos casos puede renovarse antes de su vencimiento, por rogación del dador u orden judicial.</p></div></details></div></article><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Mantenimiento de inscripción de leasing (otros bienes)</h5><p>Diez años.</p><span class="art">Art. 1234</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1234.- Forma e inscripción. El leasing debe instrumentarse en escritura pública si tiene como objeto inmuebles, buques o aeronaves. En los demás casos puede celebrarse por instrumento público o privado. A los efectos de su oponibilidad frente a terceros, el contrato debe inscribirse en el registro que corresponda según la naturaleza de la cosa que constituye su objeto. La inscripción en el registro puede efectuarse a partir de la celebración del contrato de leasing, y con prescindencia de la fecha en que corresponda hacer entrega de la cosa objeto de la prestación comprometida. Para que produzca efectos contra terceros desde la entrega del bien objeto del leasing, la inscripción debe solicitarse dentro de los cinco días hábiles posteriores. Pasado ese término, produce ese efecto desde que el contrato se presente para su registración. Si se trata de cosas muebles no registrables o de un software, deben inscribirse en el Registro de Créditos Prendarios del lugar donde la cosa se encuentre o, en su caso, donde ésta o el software se deba poner a disposición del tomador. En el caso de inmuebles, la inscripción se mantiene por el plazo de veinte años; en los demás bienes se mantiene por diez años. En ambos casos puede renovarse antes de su vencimiento, por rogación del dador u orden judicial.</p></div></details></div></article><article class="plazo"><div class="fig">24 horas</div><div class="txt"><h5>Eficacia legal de certificado de leasing sin inscripción</h5><p>Hasta veinticuatro horas de expedido.</p><span class="art">Art. 1235</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1235.- Modalidades de los bienes. A los efectos de la registración del contrato de leasing son aplicables las normas legales y reglamentarias que correspondan según la naturaleza de los bienes. En el caso de cosas muebles no registrables o software, se aplican las normas registrales de la Ley de Prenda con Registro y las demás que rigen el funcionamiento del Registro de Créditos Prendarios. Cuando el leasing comprenda a cosas muebles situadas en distintas jurisdicciones, se aplica lo dispuesto en la Ley de Prenda con Registro para iguales circunstancias. El registro debe expedir certificados e informes. El certificado que indique que sobre determinados bienes no aparece inscrito ningún contrato de leasing tiene eficacia legal hasta veinticuatro horas de expedido.</p></div></details></div></article><article class="plazo"><div class="fig">5 días</div><div class="txt"><h5>Intimación por incumplimiento de leasing (menos de 1/4 pagado)</h5><p>Vista por cinco días al tomador para desalojo.</p><span class="art">Art. 1248, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1248.- Incumplimiento y ejecución en caso de inmuebles. Cuando el objeto del leasing es una cosa inmueble, el incumplimiento de la obligación del tomador de pagar el canon produce los siguientes efectos: a) si el tomador ha pagado menos de un cuarto del monto del canon total convenido, la mora es automática y el dador puede demandar judicialmente el desalojo. Se debe dar vista por cinco días al tomador, quien puede probar documentalmente el pago de los períodos que se le reclaman o paralizar el trámite, por única vez, mediante el pago de lo adeudado, con más sus intereses y costas. Caso contrario, el juez debe disponer el lanzamiento sin más trámite; b) si el tomador ha pagado un cuarto o más pero menos de tres cuartas partes del canon convenido, la mora es automática; el dador debe intimarlo al pago del o de los períodos adeudados con más sus intereses y el tomador dispone por única vez de un plazo no menor de sesenta días, contados a partir de la recepción de la notificación, para el pago del o de los períodos adeudados con más sus intereses. Pasado ese plazo sin que el pago se verifique, el dador puede demandar el desalojo, de lo que se debe dar vista por cinco días al tomador. Dentro de ese plazo, el tomador puede demostrar el pago de lo reclamado, o paralizar el procedimiento mediante el pago de lo adeudado con más sus intereses y costas, si antes no hubiese recurrido a este procedimiento. Si, según el contrato, el tomador puede hacer ejercicio de la opción de compra, en el mismo plazo puede pagar, además, el precio de ejercicio de esa opción, con sus accesorios contractuales y legales. En caso contrario, el juez debe disponer el lanzamiento sin más trámite; c) Si el incumplimiento se produce después de haber pagado las tres cuartas partes del canon, la mora es automática; el dador debe intimarlo al pago y el tomador tiene la opción de pagar lo adeudado más sus intereses dentro de los noventa días, contados a partir de la recepción de la notificación si antes no hubiera recurrido a ese procedimiento, o el precio de ejercicio de la opción de compra que resulte de la aplicación del contrato, a la fecha de la mora, con sus intereses. Pasado ese plazo sin que el pago se verifique, el dador puede demandar el desalojo, de lo que debe darse vista al tomador por cinco días, quien sólo puede paralizarlo ejerciendo alguna de las opciones previstas en este inciso, agregándole las costas del proceso; d) producido el desalojo, el dador puede reclamar el pago de los períodos de canon adeudados hasta el momento del lanzamiento, con más sus intereses y costas, por la vía ejecutiva. El dador puede también reclamar los daños y perjuicios que resulten del deterioro anormal de la cosa imputable al tomador por dolo, culpa o negligencia por la vía procesal pertinente.</p></div></details></div></article><article class="plazo"><div class="fig">60 días</div><div class="txt"><h5>Intimación por incumplimiento de leasing (1/4 a 3/4 pagado)</h5><p>Plazo no menor de sesenta días para el pago. Luego, vista por cinco días para desalojo.</p><span class="art">Art. 1248, inc. b)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1248.- Incumplimiento y ejecución en caso de inmuebles. Cuando el objeto del leasing es una cosa inmueble, el incumplimiento de la obligación del tomador de pagar el canon produce los siguientes efectos: a) si el tomador ha pagado menos de un cuarto del monto del canon total convenido, la mora es automática y el dador puede demandar judicialmente el desalojo. Se debe dar vista por cinco días al tomador, quien puede probar documentalmente el pago de los períodos que se le reclaman o paralizar el trámite, por única vez, mediante el pago de lo adeudado, con más sus intereses y costas. Caso contrario, el juez debe disponer el lanzamiento sin más trámite; b) si el tomador ha pagado un cuarto o más pero menos de tres cuartas partes del canon convenido, la mora es automática; el dador debe intimarlo al pago del o de los períodos adeudados con más sus intereses y el tomador dispone por única vez de un plazo no menor de sesenta días, contados a partir de la recepción de la notificación, para el pago del o de los períodos adeudados con más sus intereses. Pasado ese plazo sin que el pago se verifique, el dador puede demandar el desalojo, de lo que se debe dar vista por cinco días al tomador. Dentro de ese plazo, el tomador puede demostrar el pago de lo reclamado, o paralizar el procedimiento mediante el pago de lo adeudado con más sus intereses y costas, si antes no hubiese recurrido a este procedimiento. Si, según el contrato, el tomador puede hacer ejercicio de la opción de compra, en el mismo plazo puede pagar, además, el precio de ejercicio de esa opción, con sus accesorios contractuales y legales. En caso contrario, el juez debe disponer el lanzamiento sin más trámite; c) Si el incumplimiento se produce después de haber pagado las tres cuartas partes del canon, la mora es automática; el dador debe intimarlo al pago y el tomador tiene la opción de pagar lo adeudado más sus intereses dentro de los noventa días, contados a partir de la recepción de la notificación si antes no hubiera recurrido a ese procedimiento, o el precio de ejercicio de la opción de compra que resulte de la aplicación del contrato, a la fecha de la mora, con sus intereses. Pasado ese plazo sin que el pago se verifique, el dador puede demandar el desalojo, de lo que debe darse vista al tomador por cinco días, quien sólo puede paralizarlo ejerciendo alguna de las opciones previstas en este inciso, agregándole las costas del proceso; d) producido el desalojo, el dador puede reclamar el pago de los períodos de canon adeudados hasta el momento del lanzamiento, con más sus intereses y costas, por la vía ejecutiva. El dador puede también reclamar los daños y perjuicios que resulten del deterioro anormal de la cosa imputable al tomador por dolo, culpa o negligencia por la vía procesal pertinente.</p></div></details></div></article><article class="plazo"><div class="fig">90 días</div><div class="txt"><h5>Intimación por incumplimiento de leasing (más de 3/4 pagado)</h5><p>Plazo de noventa días para el pago o ejercicio de opción. Luego, vista por cinco días para desalojo.</p><span class="art">Art. 1248, inc. c)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1248.- Incumplimiento y ejecución en caso de inmuebles. Cuando el objeto del leasing es una cosa inmueble, el incumplimiento de la obligación del tomador de pagar el canon produce los siguientes efectos: a) si el tomador ha pagado menos de un cuarto del monto del canon total convenido, la mora es automática y el dador puede demandar judicialmente el desalojo. Se debe dar vista por cinco días al tomador, quien puede probar documentalmente el pago de los períodos que se le reclaman o paralizar el trámite, por única vez, mediante el pago de lo adeudado, con más sus intereses y costas. Caso contrario, el juez debe disponer el lanzamiento sin más trámite; b) si el tomador ha pagado un cuarto o más pero menos de tres cuartas partes del canon convenido, la mora es automática; el dador debe intimarlo al pago del o de los períodos adeudados con más sus intereses y el tomador dispone por única vez de un plazo no menor de sesenta días, contados a partir de la recepción de la notificación, para el pago del o de los períodos adeudados con más sus intereses. Pasado ese plazo sin que el pago se verifique, el dador puede demandar el desalojo, de lo que se debe dar vista por cinco días al tomador. Dentro de ese plazo, el tomador puede demostrar el pago de lo reclamado, o paralizar el procedimiento mediante el pago de lo adeudado con más sus intereses y costas, si antes no hubiese recurrido a este procedimiento. Si, según el contrato, el tomador puede hacer ejercicio de la opción de compra, en el mismo plazo puede pagar, además, el precio de ejercicio de esa opción, con sus accesorios contractuales y legales. En caso contrario, el juez debe disponer el lanzamiento sin más trámite; c) Si el incumplimiento se produce después de haber pagado las tres cuartas partes del canon, la mora es automática; el dador debe intimarlo al pago y el tomador tiene la opción de pagar lo adeudado más sus intereses dentro de los noventa días, contados a partir de la recepción de la notificación si antes no hubiera recurrido a ese procedimiento, o el precio de ejercicio de la opción de compra que resulte de la aplicación del contrato, a la fecha de la mora, con sus intereses. Pasado ese plazo sin que el pago se verifique, el dador puede demandar el desalojo, de lo que debe darse vista al tomador por cinco días, quien sólo puede paralizarlo ejerciendo alguna de las opciones previstas en este inciso, agregándole las costas del proceso; d) producido el desalojo, el dador puede reclamar el pago de los períodos de canon adeudados hasta el momento del lanzamiento, con más sus intereses y costas, por la vía ejecutiva. El dador puede también reclamar los daños y perjuicios que resulten del deterioro anormal de la cosa imputable al tomador por dolo, culpa o negligencia por la vía procesal pertinente.</p></div></details></div></article><article class="plazo"><div class="fig">5 días</div><div class="txt"><h5>Interpelación para regularización (leasing muebles)</h5><p>No menor de cinco días.</p><span class="art">Art. 1249, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1249.- Secuestro y ejecución en caso de muebles. Cuando el objeto de leasing es una cosa mueble, ante la mora del tomador en el pago del canon, el dador puede: a) obtener el inmediato secuestro del bien, con la sola presentación del contrato inscrito, y la prueba de haber interpelado al tomador por un plazo no menor de cinco días para la regularización. Producido el secuestro, queda resuelto el contrato. El dador puede promover ejecución por el cobro del canon que se haya devengado ordinariamente hasta el período íntegro en que se produjo el secuestro, la cláusula penal pactada en el contrato y sus intereses; todo ello sin perjuicio de la acción del dador por los daños y perjuicios, y la acción del tomador si correspondieran; o b) accionar por vía ejecutiva por el cobro del canon no pagado, incluyendo la totalidad del canon pendiente; si así se hubiera convenido, con la sola presentación del contrato inscripto y sus accesorios. En este caso, sólo procede el secuestro cuando ha vencido el plazo ordinario del leasing sin haberse pagado el canon íntegro y el precio de la opción de compra, o cuando se demuestre sumariamente el peligro en la conservación del bien, debiendo el dador otorgar caución suficiente. En el juicio ejecutivo previsto en ambos incisos, puede incluirse la ejecución contra los fiadores o garantes del tomador. El domicilio constituido es el fijado en el contrato.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 6</span> Obra y servicios</h3><h4><span class="sk">Sección 2ª</span> Disposiciones especiales para las obras</h4><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Caducidad de responsabilidad por ruina (obra)</h5><p>Dentro de los diez años de aceptada la obra.</p><span class="art">Art. 1275</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1275.- Plazo de caducidad. Para que sea aplicable la responsabilidad prevista en los artículos 1273 y 1274, el daño debe producirse dentro de los diez años de aceptada la obra.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 7</span> Transporte</h3><h4><span class="sk">Sección 3ª</span> Transporte de cosas</h4><div class="grid"><article class="plazo"><div class="fig">5 días</div><div class="txt"><h5>Acciones por pérdida parcial/avería (transporte)</h5><p>Dentro de los cinco días posteriores a la recepción.</p><span class="art">Art. 1315</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1315.- Efectos de la recepción de las cosas transportadas. La recepción por el destinatario de las cosas transportadas y el pago de lo debido al transportista extinguen las acciones derivadas del contrato, excepto dolo. Sólo subsisten las acciones por pérdida parcial o avería no reconocibles en el momento de la entrega, las cuales deben ser deducidas dentro de los cinco días posteriores a la recepción.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 23</span> Fianza</h3><h4><span class="sk">Sección 1ª</span> Disposiciones generales</h4><div class="grid"><article class="plazo"><div class="fig">5 años</div><div class="txt"><h5>No extensión de fianza general a nuevas obligaciones</h5><p>Después de los cinco años de otorgada.</p><span class="art">Art. 1578</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1578.- Fianza general. Es válida la fianza general que comprenda obligaciones actuales o futuras, incluso indeterminadas; en todos los casos debe precisarse el monto máximo al cual se obliga el fiador. Esta fianza no se extiende a las nuevas obligaciones contraídas por el afianzado después de los cinco años de otorgada. La fianza indeterminada en el tiempo puede ser retractada, caso en el cual no se aplica a las obligaciones contraídas por el afianzado después que la retractación sea notificada al acreedor.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 27</span> Cesión de la posición contractual</h3><div class="grid"><article class="plazo"><div class="fig">30 días</div><div class="txt"><h5>Notificación de incumplimiento (cesión de contrato)</h5><p>Dentro de los treinta días de producido.</p><span class="art">Art. 1637</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1637.- Efectos. Desde la cesión o, en su caso, desde la notificación a las otras partes, el cedente se aparta de sus derechos y obligaciones, los que son asumidos por el cesionario. Sin embargo, los cocontratantes cedidos conservan sus acciones contra el cedente si han pactado con éste el mantenimiento de sus derechos para el caso de incumplimiento del cesionario. En tal caso, el cedido o los cedidos deben notificar el incumplimiento al cedente dentro de los treinta días de producido; de no hacerlo, el cedente queda libre de responsabilidad.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 30</span> Contrato de fideicomiso</h3><h4><span class="sk">Sección 2ª</span> Sujetos</h4><div class="grid"><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Periodicidad de rendición de cuentas (fiduciario)</h5><p>No mayor a un año.</p><span class="art">Art. 1675</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1675.- Rendición de cuentas. La rendición de cuentas puede ser solicitada por el beneficiario, por el fiduciante o por el fideicomisario, en su caso, conforme a la ley y a las previsiones contractuales; deben ser rendidas con una periodicidad no mayor a un año.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título V</span> Otras fuentes de las obligaciones</span><span class="n">8</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 5</span> Declaración unilateral de voluntad</h3><h4><span class="sk">Sección 2ª</span> Promesa pública de recompensa</h4><div class="grid"><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Caducidad de promesa pública de recompensa sin plazo</h5><p>Dentro de los seis meses del último acto de publicidad.</p><span class="art">Art. 1804</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1804.- Plazo expreso o tácito. La promesa formulada sin plazo, expreso ni tácito, caduca dentro del plazo de seis meses del último acto de publicidad, si nadie comunica al promitente el acaecimiento del hecho o de la situación prevista.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 6</span> Títulos valores</h3><h4><span class="sk">Sección 4ª</span> Deterioro, sustracción, pérdida y destrucción de títulos valores o de sus registros</h4><div class="grid"><article class="plazo"><div class="fig">60 días</div><div class="txt"><h5>Oposición a publicaciones (títulos valores en serie)</h5><p>Dentro de los sesenta días.</p><span class="art">Art. 1857</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1857.- Publicación. El emisor debe publicar en el Boletín Oficial y en uno de los diarios de mayor circulación en la República, por un día, un aviso que debe contener el nombre, documento de identidad y domicilio especial del denunciante, así como los datos necesarios para la identificación de los títulos valores comprendidos, e incluir la especie, numeración, valor nominal y cupón corriente de los títulos, en su caso y la citación a quienes se crean con derecho a ellos para que deduzcan oposición, dentro de los sesenta días. Las publicaciones deben ser diligenciadas por el emisor dentro del día hábil siguiente a la presentación de la denuncia.</p></div></details></div></article><article class="plazo"><div class="fig">60 días</div><div class="txt"><h5>Emisión de certificado provisorio (títulos valores en serie)</h5><p>Pasados sesenta días desde la última publicación.</p><span class="art">Art. 1861</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1861.- Certificado provisorio. Pasados sesenta días desde la última publicación indicada en el artículo 1857, el emisor debe extender un certificado provisorio no negociable, excepto que se presente alguna de las siguientes circunstancias: a) que a su criterio no se hayan subsanado las observaciones indicadas; b) que se hayan presentado uno o más contradictores dentro del plazo; c) que exista orden judicial en contrario; d) que se haya aplicado lo dispuesto en los artículos 1866 y 1867.</p></div></details></div></article><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Canje de certificado provisorio por título definitivo</h5><p>Transcurrido un año desde la entrega del certificado provisorio.</p><span class="art">Art. 1865</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1865.- Títulos valores definitivos. Transcurrido un año desde la entrega del certificado provisorio, el emisor lo debe canjear por un nuevo título definitivo, a todos los efectos legales, previa cancelación del original, excepto que medie orden judicial en contrario. El derecho a solicitar conversión de los títulos valores cancelados se suspende mientras esté vigente el certificado provisorio.</p></div></details></div></article><article class="plazo"><div class="fig">2 meses</div><div class="txt"><h5>Inicio de acción judicial por denunciante (títulos valores)</h5><p>Dentro de los dos meses de la notificación por el emisor.</p><span class="art">Art. 1866</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1866.- Presentación del portador. Si dentro del plazo establecido en el artículo 1865 se presenta un tercero con el título valor en su poder, adquirido conforme con su ley de circulación, el emisor debe hacerlo saber de inmediato en forma fehaciente al denunciante. Los efectos que prevé el artículo 1865, así como los del artículo 1863, segundo y tercer párrafos, quedan en suspenso desde la presentación hasta que el juez competente se pronuncie. El denunciante debe iniciar la acción judicial dentro de los dos meses de la notificación por el emisor; caso contrario, caduca su derecho respecto del título valor.</p></div></details></div></article><article class="plazo"><div class="fig">24 horas</div><div class="txt"><h5>Notificación de denuncia (libros de registro)</h5><p>Dentro de las veinticuatro horas de conocido el hecho.</p><span class="art">Art. 1876</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1876.- Denuncia. Si se trata de títulos valores nominativos o títulos valores no cartulares, incluso los ingresados a sistemas de anotaciones en cuenta según el artículo 1836, la sustracción, pérdida o destrucción del libro de registro respectivo, incluso cuando son llevados por ordenadores, medios mecánicos o magnéticos u otros, debe ser denunciada por el emisor o por quien lo lleva en su nombre, dentro de las veinticuatro horas de conocido el hecho. La denuncia debe efectuarse ante el juez del domicilio del emisor, con indicación de los elementos necesarios para juzgarla y contener los datos que puede aportar el denunciante sobre las constancias que incluía el libro. Copias de la denuncia deben ser presentadas en igual término al organismo de contralor societario, al organismo de contralor de los mercados de valores y a las entidades expresamente autorizadas por la ley especial o la autoridad de aplicación y cajas de valores respectivos, en su caso.</p></div></details></div></article><article class="plazo"><div class="fig">5 días</div><div class="txt"><h5>Publicación de edictos (libros de registro)</h5><p>Por cinco días.</p><span class="art">Art. 1877</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1877.- Publicaciones. Recibida la denuncia, el juez ordena la publicación de edictos por cinco días en el Boletín Oficial y en uno de los diarios de mayor circulación en la República para citar a quienes pretenden derechos sobre los títulos valores respectivos, para que se presenten dentro de los treinta días al perito contador que se designe, para alegar y probar cuanto estimen pertinente, bajo apercibimiento de resolverse con las constancias que se agreguen a las actuaciones. Los edictos deben contener los elementos necesarios para identificar al emisor, los títulos valores a los que se refiere el registro y las demás circunstancias que el juez considere oportunas, así como las fechas para ejercer los derechos a que se refiere el artículo 1878. Si el emisor tiene establecimientos en distintas jurisdicciones judiciales, los edictos se deben publicar en cada una de ellas. Si el emisor ha sido autorizado a la oferta pública de los títulos valores a los que se refiere el registro, la denuncia debe hacerse conocer de inmediato al organismo de contralor de los mercados de valores y a las entidades expresamente autorizadas por la ley especial o la autoridad de aplicación en los que se negocien, debiéndose publicar edictos en los boletines respectivos. Si los títulos valores han sido colocados o negociados públicamente en el exterior, el juez debe ordenar las publicaciones o comunicaciones que estime apropiadas.</p></div></details></div></article><article class="plazo"><div class="fig">30 días</div><div class="txt"><h5>Presentación ante perito contador (libros de registro)</h5><p>Dentro de los treinta días de citados por edictos, ante el perito contador.</p><span class="art">Art. 1877</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1877.- Publicaciones. Recibida la denuncia, el juez ordena la publicación de edictos por cinco días en el Boletín Oficial y en uno de los diarios de mayor circulación en la República para citar a quienes pretenden derechos sobre los títulos valores respectivos, para que se presenten dentro de los treinta días al perito contador que se designe, para alegar y probar cuanto estimen pertinente, bajo apercibimiento de resolverse con las constancias que se agreguen a las actuaciones. Los edictos deben contener los elementos necesarios para identificar al emisor, los títulos valores a los que se refiere el registro y las demás circunstancias que el juez considere oportunas, así como las fechas para ejercer los derechos a que se refiere el artículo 1878. Si el emisor tiene establecimientos en distintas jurisdicciones judiciales, los edictos se deben publicar en cada una de ellas. Si el emisor ha sido autorizado a la oferta pública de los títulos valores a los que se refiere el registro, la denuncia debe hacerse conocer de inmediato al organismo de contralor de los mercados de valores y a las entidades expresamente autorizadas por la ley especial o la autoridad de aplicación en los que se negocien, debiéndose publicar edictos en los boletines respectivos. Si los títulos valores han sido colocados o negociados públicamente en el exterior, el juez debe ordenar las publicaciones o comunicaciones que estime apropiadas.</p></div></details></div></article></div></div></div></details></div></section>
+<section class="libro peach" id="l4" data-l="l4"><header><span class="lk">Libro Cuarto</span><h2>Derechos reales</h2><span class="n">18 plazos</span></header><div class="titulos"><details class="titulo" open><summary><span class="t"><span class="tk">Título I</span> Disposiciones generales</span><span class="n">4</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 2</span> Adquisición, transmisión, extinción y oponibilidad</h3><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Prescripción adquisitiva breve (inmuebles)</h5><p>Diez años.</p><span class="art">Art. 1898</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1898.- Prescripción adquisitiva breve. La prescripción adquisitiva de derechos reales con justo título y buena fe se produce sobre inmuebles por la posesión durante diez años. Si la cosa es mueble hurtada o perdida el plazo es de dos años. Si la cosa es registrable, el plazo de la posesión útil se computa a partir de la registración del justo título.</p></div></details></div></article><article class="plazo"><div class="fig">2 años</div><div class="txt"><h5>Prescripción adquisitiva breve (muebles hurtados o perdidos)</h5><p>Dos años.</p><span class="art">Art. 1898</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1898.- Prescripción adquisitiva breve. La prescripción adquisitiva de derechos reales con justo título y buena fe se produce sobre inmuebles por la posesión durante diez años. Si la cosa es mueble hurtada o perdida el plazo es de dos años. Si la cosa es registrable, el plazo de la posesión útil se computa a partir de la registración del justo título.</p></div></details></div></article><article class="plazo"><div class="fig">20 años</div><div class="txt"><h5>Prescripción adquisitiva larga (sin justo título ni buena fe)</h5><p>Veinte años.</p><span class="art">Art. 1899</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1899.- Prescripción adquisitiva larga. Si no existe justo título o buena fe, el plazo es de veinte años. No puede invocarse contra el adquirente la falta o nulidad del título o de su inscripción, ni la mala fe de su posesión. También adquiere el derecho real el que posee durante diez años una cosa mueble registrable, no hurtada ni perdida, que no inscribe a su nombre pero la recibe del titular registral o de su cesionario sucesivo, siempre que los elementos identificatorios que se prevén en el respectivo régimen especial sean coincidentes.</p></div></details></div></article><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Prescripción adquisitiva larga (muebles registrables)</h5><p>Diez años.</p><span class="art">Art. 1899</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1899.- Prescripción adquisitiva larga. Si no existe justo título o buena fe, el plazo es de veinte años. No puede invocarse contra el adquirente la falta o nulidad del título o de su inscripción, ni la mala fe de su posesión. También adquiere el derecho real el que posee durante diez años una cosa mueble registrable, no hurtada ni perdida, que no inscribe a su nombre pero la recibe del titular registral o de su cesionario sucesivo, siempre que los elementos identificatorios que se prevén en el respectivo régimen especial sean coincidentes.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iii</span> Dominio</span><span class="n">2</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 3</span> Dominio imperfecto</h3><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Limitación de condiciones resolutorias al dominio</h5><p>Diez años (se presume, aunque se fije un plazo mayor o incierto).</p><span class="art">Art. 1965</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1965.- Dominio revocable. Dominio revocable es el sometido a condición o plazo resolutorios a cuyo cumplimiento el dueño debe restituir la cosa a quien se la transmitió. La condición o el plazo deben ser impuestos por disposición voluntaria expresa o por la ley. Las condiciones resolutorias impuestas al dominio se deben entender limitadas al término de diez años, aunque no pueda realizarse el hecho previsto dentro de aquel plazo o éste sea mayor o incierto. Si los diez años transcurren sin haberse producido la resolución, el dominio debe quedar definitivamente establecido. El plazo se computa desde la fecha del título constitutivo del dominio imperfecto.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 4</span> Límites al dominio</h3><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Validez de cláusulas de inenajenabilidad (actos gratuitos)</h5><p>No exceda de diez años.</p><span class="art">Art. 1972</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 1972.- Cláusulas de inenajenabilidad. En los actos a título oneroso es nula la cláusula de no transmitir a persona alguna el dominio de una cosa determinada o de no constituir sobre ella otros derechos reales. Estas cláusulas son válidas si se refieren a persona o personas determinadas. En los actos a título gratuito todas las cláusulas señaladas en el primer párrafo son válidas si su plazo no excede de diez años. Si la convención no fija plazo, o establece un plazo incierto o superior a diez años, se considera celebrada por ese tiempo. Es renovable de manera expresa por un lapso que no exceda de diez años contados desde que se estableció. En los actos por causa de muerte son nulas las cláusulas que afectan las porciones legítimas, o implican una sustitución fideicomisaria.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iv</span> Condominio</span><span class="n">1</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 4</span> Condominio con indivisión forzosa temporaria</h3><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Plazo para convenio de suspensión de partición (condominio)</h5><p>No exceda de diez años.</p><span class="art">Art. 2000</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2000.- Convenio de suspensión de la partición. Los condóminos pueden convenir suspender la partición por un plazo que no exceda de diez años. Si la convención no fija plazo, o tiene un plazo incierto o superior a diez años, se considera celebrada por ese tiempo. El plazo que sea inferior a diez años puede ser ampliado hasta completar ese límite máximo.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título V</span> Propiedad horizontal</span><span class="n">5</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 7</span> Administrador</h3><div class="grid"><article class="plazo"><div class="fig">90 días</div><div class="txt"><h5>Primera asamblea de consorcio (PH)</h5><p>Dentro de los noventa días de cumplidos los dos años del reglamento o 50% de unidades ocupadas (lo que ocurra primero).</p><span class="art">Art. 2066</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2066.- Designación y remoción. El administrador designado en el reglamento de propiedad horizontal cesa en oportunidad de la primera asamblea si no es ratificado en ella. La primera asamblea debe realizarse dentro de los noventa días de cumplidos los dos años del otorgamiento del reglamento o del momento en que se encuentren ocupadas el cincuenta por ciento de las unidades funcionales, lo que ocurra primero. Los administradores sucesivos deben ser nombrados y removidos por la asamblea, sin que ello importe la reforma del reglamento de propiedad horizontal. Pueden ser removidos sin expresión de causa.</p></div></details></div></article><article class="plazo"><div class="fig">60 días</div><div class="txt"><h5>Rendición de cuenta documentada (administrador PH)</h5><p>Dentro de los sesenta días de la fecha de cierre del ejercicio financiero.</p><span class="art">Art. 2067, inc. e)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2067.- Derechos y obligaciones. El administrador tiene los derechos y obligaciones impuestos por la ley, el reglamento y la asamblea de propietarios. En especial debe: a) convocar a la asamblea y redactar el orden del día; b) ejecutar las decisiones de la asamblea; c) atender a la conservación de las cosas y partes comunes y a la seguridad de la estructura del edificio y dar cumplimiento a todas las normas de seguridad y verificaciones impuestas por las reglamentaciones locales; d) practicar la cuenta de expensas y recaudar los fondos necesarios para satisfacerlas. Para disponer total o parcialmente del fondo de reserva, ante gastos imprevistos y mayores que los ordinarios, el administrador debe requerir la autorización previa del consejo de propietarios; e) rendir cuenta documentada dentro de los sesenta días de la fecha de cierre del ejercicio financiero fijado en el reglamento de propiedad horizontal; f) nombrar y despedir al personal del consorcio, con acuerdo de la asamblea convocada al efecto; g) cumplir con las obligaciones derivadas de la legislación laboral, previsional y tributaria; h) mantener asegurado el inmueble con un seguro integral de consorcios que incluya incendio, responsabilidad civil y demás riesgos de práctica, aparte de asegurar otros riesgos que la asamblea resuelva cubrir; i) llevar en legal forma los libros de actas, de administración, de registro de propietarios, de registros de firmas y cualquier otro que exija la reglamentación local. También debe archivar cronológicamente las liquidaciones de expensas, y conservar todos los antecedentes documentales de la constitución del consorcio y de las sucesivas administraciones; j) en caso de renuncia o remoción, dentro de los quince días hábiles debe entregar al consejo de propietarios los activos existentes, libros y documentos del consorcio, y rendir cuentas documentadas; k) notificar a todos los propietarios inmediatamente, y en ningún caso después de las cuarenta y ocho horas hábiles de recibir la comunicación respectiva, la existencia de reclamos administrativos o judiciales que afecten al consorcio; I) a pedido de parte interesada, expedir dentro del plazo de tres días hábiles el certificado de deudas y de créditos del consorcio por todo concepto con constancia de la existencia de reclamos administrativos o judiciales e información sobre los seguros vigentes; m) representar al consorcio en todas las gestiones administrativas y judiciales como mandatario exclusivo con todas las facultades propias de su carácter de representante legal.</p></div></details></div></article><article class="plazo"><div class="fig">15 días</div><div class="txt"><h5>Entrega de activos, libros y documentos (administrador PH - renuncia/remoción)</h5><p>Dentro de los quince días hábiles.</p><span class="art">Art. 2067, inc. j)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2067.- Derechos y obligaciones. El administrador tiene los derechos y obligaciones impuestos por la ley, el reglamento y la asamblea de propietarios. En especial debe: a) convocar a la asamblea y redactar el orden del día; b) ejecutar las decisiones de la asamblea; c) atender a la conservación de las cosas y partes comunes y a la seguridad de la estructura del edificio y dar cumplimiento a todas las normas de seguridad y verificaciones impuestas por las reglamentaciones locales; d) practicar la cuenta de expensas y recaudar los fondos necesarios para satisfacerlas. Para disponer total o parcialmente del fondo de reserva, ante gastos imprevistos y mayores que los ordinarios, el administrador debe requerir la autorización previa del consejo de propietarios; e) rendir cuenta documentada dentro de los sesenta días de la fecha de cierre del ejercicio financiero fijado en el reglamento de propiedad horizontal; f) nombrar y despedir al personal del consorcio, con acuerdo de la asamblea convocada al efecto; g) cumplir con las obligaciones derivadas de la legislación laboral, previsional y tributaria; h) mantener asegurado el inmueble con un seguro integral de consorcios que incluya incendio, responsabilidad civil y demás riesgos de práctica, aparte de asegurar otros riesgos que la asamblea resuelva cubrir; i) llevar en legal forma los libros de actas, de administración, de registro de propietarios, de registros de firmas y cualquier otro que exija la reglamentación local. También debe archivar cronológicamente las liquidaciones de expensas, y conservar todos los antecedentes documentales de la constitución del consorcio y de las sucesivas administraciones; j) en caso de renuncia o remoción, dentro de los quince días hábiles debe entregar al consejo de propietarios los activos existentes, libros y documentos del consorcio, y rendir cuentas documentadas; k) notificar a todos los propietarios inmediatamente, y en ningún caso después de las cuarenta y ocho horas hábiles de recibir la comunicación respectiva, la existencia de reclamos administrativos o judiciales que afecten al consorcio; I) a pedido de parte interesada, expedir dentro del plazo de tres días hábiles el certificado de deudas y de créditos del consorcio por todo concepto con constancia de la existencia de reclamos administrativos o judiciales e información sobre los seguros vigentes; m) representar al consorcio en todas las gestiones administrativas y judiciales como mandatario exclusivo con todas las facultades propias de su carácter de representante legal.</p></div></details></div></article><article class="plazo"><div class="fig">Inmediata</div><div class="txt"><h5>Notificación de reclamos administrativos/judiciales (administrador PH)</h5><p>Inmediatamente, y en ningún caso después de las cuarenta y ocho horas hábiles.</p><span class="art">Art. 2067, inc. k)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2067.- Derechos y obligaciones. El administrador tiene los derechos y obligaciones impuestos por la ley, el reglamento y la asamblea de propietarios. En especial debe: a) convocar a la asamblea y redactar el orden del día; b) ejecutar las decisiones de la asamblea; c) atender a la conservación de las cosas y partes comunes y a la seguridad de la estructura del edificio y dar cumplimiento a todas las normas de seguridad y verificaciones impuestas por las reglamentaciones locales; d) practicar la cuenta de expensas y recaudar los fondos necesarios para satisfacerlas. Para disponer total o parcialmente del fondo de reserva, ante gastos imprevistos y mayores que los ordinarios, el administrador debe requerir la autorización previa del consejo de propietarios; e) rendir cuenta documentada dentro de los sesenta días de la fecha de cierre del ejercicio financiero fijado en el reglamento de propiedad horizontal; f) nombrar y despedir al personal del consorcio, con acuerdo de la asamblea convocada al efecto; g) cumplir con las obligaciones derivadas de la legislación laboral, previsional y tributaria; h) mantener asegurado el inmueble con un seguro integral de consorcios que incluya incendio, responsabilidad civil y demás riesgos de práctica, aparte de asegurar otros riesgos que la asamblea resuelva cubrir; i) llevar en legal forma los libros de actas, de administración, de registro de propietarios, de registros de firmas y cualquier otro que exija la reglamentación local. También debe archivar cronológicamente las liquidaciones de expensas, y conservar todos los antecedentes documentales de la constitución del consorcio y de las sucesivas administraciones; j) en caso de renuncia o remoción, dentro de los quince días hábiles debe entregar al consejo de propietarios los activos existentes, libros y documentos del consorcio, y rendir cuentas documentadas; k) notificar a todos los propietarios inmediatamente, y en ningún caso después de las cuarenta y ocho horas hábiles de recibir la comunicación respectiva, la existencia de reclamos administrativos o judiciales que afecten al consorcio; I) a pedido de parte interesada, expedir dentro del plazo de tres días hábiles el certificado de deudas y de créditos del consorcio por todo concepto con constancia de la existencia de reclamos administrativos o judiciales e información sobre los seguros vigentes; m) representar al consorcio en todas las gestiones administrativas y judiciales como mandatario exclusivo con todas las facultades propias de su carácter de representante legal.</p></div></details></div></article><article class="plazo"><div class="fig">3 días</div><div class="txt"><h5>Expedición de certificado de deudas/créditos (administrador PH)</h5><p>Dentro del plazo de tres días hábiles a pedido de parte.</p><span class="art">Art. 2067, inc. l)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2067.- Derechos y obligaciones. El administrador tiene los derechos y obligaciones impuestos por la ley, el reglamento y la asamblea de propietarios. En especial debe: a) convocar a la asamblea y redactar el orden del día; b) ejecutar las decisiones de la asamblea; c) atender a la conservación de las cosas y partes comunes y a la seguridad de la estructura del edificio y dar cumplimiento a todas las normas de seguridad y verificaciones impuestas por las reglamentaciones locales; d) practicar la cuenta de expensas y recaudar los fondos necesarios para satisfacerlas. Para disponer total o parcialmente del fondo de reserva, ante gastos imprevistos y mayores que los ordinarios, el administrador debe requerir la autorización previa del consejo de propietarios; e) rendir cuenta documentada dentro de los sesenta días de la fecha de cierre del ejercicio financiero fijado en el reglamento de propiedad horizontal; f) nombrar y despedir al personal del consorcio, con acuerdo de la asamblea convocada al efecto; g) cumplir con las obligaciones derivadas de la legislación laboral, previsional y tributaria; h) mantener asegurado el inmueble con un seguro integral de consorcios que incluya incendio, responsabilidad civil y demás riesgos de práctica, aparte de asegurar otros riesgos que la asamblea resuelva cubrir; i) llevar en legal forma los libros de actas, de administración, de registro de propietarios, de registros de firmas y cualquier otro que exija la reglamentación local. También debe archivar cronológicamente las liquidaciones de expensas, y conservar todos los antecedentes documentales de la constitución del consorcio y de las sucesivas administraciones; j) en caso de renuncia o remoción, dentro de los quince días hábiles debe entregar al consejo de propietarios los activos existentes, libros y documentos del consorcio, y rendir cuentas documentadas; k) notificar a todos los propietarios inmediatamente, y en ningún caso después de las cuarenta y ocho horas hábiles de recibir la comunicación respectiva, la existencia de reclamos administrativos o judiciales que afecten al consorcio; I) a pedido de parte interesada, expedir dentro del plazo de tres días hábiles el certificado de deudas y de créditos del consorcio por todo concepto con constancia de la existencia de reclamos administrativos o judiciales e información sobre los seguros vigentes; m) representar al consorcio en todas las gestiones administrativas y judiciales como mandatario exclusivo con todas las facultades propias de su carácter de representante legal.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Xii</span> Derechos reales de garantía</span><span class="n">6</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 2</span> Hipoteca</h3><div class="grid"><article class="plazo"><div class="fig">35 años</div><div class="txt"><h5>Duración de la inscripción de hipoteca</h5><p>Treinta y cinco años (si antes no se renueva).</p><span class="art">Art. 2210</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2210.- Duración de la inscripción: Los efectos del registro de la hipoteca se conservan por el término de treinta y cinco (35) años, si antes no se renueva. (Artículo sustituido por art. 24 de la Ley N° 27.271 B.O. 15/9/2016. Vigencia: desde su publicación en el Boletín Oficial.)</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 3</span> Anticresis</h3><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Plazo máximo de anticresis (inmuebles)</h5><p>Diez años.</p><span class="art">Art. 2214</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2214.- Plazo máximo. El tiempo de la anticresis no puede exceder de diez años para cosas inmuebles y de cinco años para cosas muebles registrables. Si el constituyente es el titular de un derecho real de duración menor, la anticresis, se acaba con su titularidad.</p></div></details></div></article><article class="plazo"><div class="fig">5 años</div><div class="txt"><h5>Plazo máximo de anticresis (muebles registrables)</h5><p>Cinco años.</p><span class="art">Art. 2214</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2214.- Plazo máximo. El tiempo de la anticresis no puede exceder de diez años para cosas inmuebles y de cinco años para cosas muebles registrables. Si el constituyente es el titular de un derecho real de duración menor, la anticresis, se acaba con su titularidad.</p></div></details></div></article><article class="plazo"><div class="fig">20 años</div><div class="txt"><h5>Duración de la inscripción de anticresis (inmuebles)</h5><p>Veinte años (si no se renueva).</p><span class="art">Art. 2218</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2218.- Duración de la inscripción. Los efectos del registro de la anticresis se conservan por el término de veinte años para inmuebles y de diez años para muebles registrables, si antes no se renueva.</p></div></details></div></article><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Duración de la inscripción de anticresis (muebles registrables)</h5><p>Diez años (si no se renueva).</p><span class="art">Art. 2218</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2218.- Duración de la inscripción. Los efectos del registro de la anticresis se conservan por el término de veinte años para inmuebles y de diez años para muebles registrables, si antes no se renueva.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 4</span> Prenda</h3><h4><span class="sk">Sección 2ª</span> Prenda de cosas</h4><div class="grid"><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Anuncio de venta en subasta pública (prenda)</h5><p>Diez días de anticipación.</p><span class="art">Art. 2229</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2229.- Ejecución. El acreedor puede vender la cosa prendada en subasta pública, debidamente anunciada con diez días de anticipación en el diario de publicaciones legales de la jurisdicción que corresponde al lugar en que, según el contrato, la cosa deba encontrarse. Si la prenda consiste en títulos u otros bienes negociables en bolsas o mercados públicos, la venta puede hacerse en la forma habitual en tales mercados, al precio de cotización. Las partes pueden convenir simultáneamente con la constitución que: a) el acreedor se puede adjudicar la cosa por la estimación del valor que de ella se haga al tiempo del vencimiento de la deuda, según lo establezca el experto que las partes designen o bien por el que resulte del procedimiento de elección establecido; en su defecto, el experto debe ser designado por el juez a simple petición del acreedor; b) la venta se puede realizar por un procedimiento especial que ellas determinan, el que puede consistir en la designación de una persona para efectuarla o la venta por el acreedor o por un tercero a precios que surgen de un determinado ámbito de negociación o según informes de los valores corrientes de mercados al tiempo de la enajenación que indican una o más cámaras empresariales especializadas o publicaciones designadas en el contrato. A falta de estipulación en contrario, estas alternativas son optativas para el acreedor, junto con las indicadas en los párrafos primero y segundo de este artículo, según el caso. El acreedor puede adquirir la cosa por la compra que haga en la subasta o en la venta privada o por su adjudicación.</p></div></details></div></article></div></div></div></details></div></section>
+<section class="libro rose" id="l5" data-l="l5"><header><span class="lk">Libro Quinto</span><h2>Transmisión de derechos por causa de muerte</h2><span class="n">6 plazos</span></header><div class="titulos"><details class="titulo" open><summary><span class="t"><span class="tk">Título Ii</span> Aceptación y renuncia de la herencia</span><span class="n">2</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 1</span> Derecho de opción</h3><div class="grid"><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Caducidad del derecho de aceptar la herencia</h5><p>Diez años de la apertura de la sucesión.</p><span class="art">Art. 2288</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2288.- Caducidad del derecho de opción. El derecho de aceptar la herencia caduca a los diez años de la apertura de la sucesión. El heredero que no la haya aceptado en ese plazo es tenido por renunciante. El plazo para las personas llamadas a suceder en defecto de un heredero preferente que acepta la herencia y luego es excluido de ésta, corre a partir de la exclusión.</p></div></details></div></article><article class="plazo"><div class="fig">1 a 3 meses</div><div class="txt"><h5>Intimación a aceptar o renunciar la herencia</h5><p>No menor de un mes ni mayor de tres meses (renovable una vez).</p><span class="art">Art. 2289</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2289.- Intimación a aceptar o renunciar. Cualquier interesado puede solicitar judicialmente que el heredero sea intimado a aceptar o renunciar la herencia en un plazo no menor de un mes ni mayor de tres meses, renovable una sola vez por justa causa. Transcurrido el plazo sin haber respondido la intimación, se lo tiene por aceptante. La intimación no puede ser hecha hasta pasados nueve días de la muerte del causante, sin perjuicio de que los interesados soliciten las medidas necesarias para resguardar sus derechos. Si el heredero ha sido instituido bajo condición suspensiva, la intimación sólo puede hacerse una vez cumplida la condición.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Iv</span> Petición de herencia</span><span class="n">1</span></summary><div class="in"><div class="cap"><div class="grid"><article class="plazo"><div class="fig">Imprescriptible</div><div class="txt"><h5>Petición de herencia</h5><p>Imprescriptible, sin perjuicio de la prescripción adquisitiva sobre cosas singulares.</p><span class="art">Art. 2311</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2311.- Imprescriptibilidad. La petición de herencia es imprescriptible, sin perjuicio de la prescripción adquisitiva que puede operar con relación a cosas singulares.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título V</span> Responsabilidad de los herederos y legatarios. Liquidación del pasivo</span><span class="n">1</span></summary><div class="in"><div class="cap"><div class="grid"><article class="plazo"><div class="fig">3 meses</div><div class="txt"><h5>Inventario por el heredero tras intimación judicial</h5><p>Tres meses desde que los acreedores o legatarios lo intiman judicialmente; de lo contrario, responde con sus propios bienes.</p><span class="art">Art. 2321, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2321.- Responsabilidad con los propios bienes. Responde con sus propios bienes por el pago de las deudas del causante y cargas de la herencia, el heredero que: a) no hace el inventario en el plazo de tres meses desde que los acreedores o legatarios lo intiman judicialmente a su realización; b) oculta fraudulentamente los bienes de la sucesión omitiendo su inclusión en el inventario; c) exagera dolosamente el pasivo sucesorio; d) enajena bienes de la sucesión, excepto que el acto sea conveniente y el precio obtenido ingrese a la masa.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Título Vii</span> Proceso sucesorio</span><span class="n">2</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 3</span> Inventario y avalúo</h3><div class="grid"><article class="plazo"><div class="fig">3 meses</div><div class="txt"><h5>Realización de inventario (proceso sucesorio)</h5><p>Tres meses desde que los acreedores o legatarios intiman judicialmente.</p><span class="art">Art. 2341</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2341.- Inventario. El inventario debe hacerse con citación de los herederos, acreedores y legatarios cuyo domicilio sea conocido. El inventario debe ser realizado en un plazo de tres meses desde que los acreedores o legatarios hayan intimado judicialmente a los herederos a su realización.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 4</span> Administración judicial de la sucesión</h3><h4><span class="sk">Sección 2ª</span> Funciones del administrador</h4><div class="grid"><article class="plazo"><div class="fig">Trimestral</div><div class="txt"><h5>Rendición de cuentas (administrador de herencia)</h5><p>Trimestralmente, o la periodicidad que el juez establezca.</p><span class="art">Art. 2355</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2355.- Rendición de cuentas. Excepto que la mayoría de los copropietarios de la masa indivisa haya acordado otro plazo, el administrador de la herencia debe rendir cuentas de su administración trimestralmente, o con la periodicidad que el juez establezca.</p></div></details></div></article></div></div></div></details></div></section>
+<section class="libro sand" id="l6" data-l="l6"><header><span class="lk">Libro Sexto</span><h2>Disposiciones comunes a los derechos personales y reales</h2><span class="n">13 plazos</span></header><div class="titulos"><details class="titulo" open><summary><span class="t"><span class="tk">Título I</span> Prescripción y caducidad</span><span class="n">13</span></summary><div class="in"><div class="cap"><h3><span class="ck">Capítulo 1</span> Disposiciones comunes a la prescripción liberatoria y adquisitiva</h3><h4><span class="sk">Sección 2ª</span> Suspensión de la prescripción</h4><div class="grid"><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Suspensión de prescripción por interpelación fehaciente</h5><p>Seis meses o el plazo menor que corresponda a la acción (por una sola vez).</p><span class="art">Art. 2541</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2541.- Suspensión por interpelación fehaciente. El curso de la prescripción se suspende, por una sola vez, por la interpelación fehaciente hecha por el titular del derecho contra el deudor o el poseedor. Esta suspensión sólo tiene efecto durante seis meses o el plazo menor que corresponda a la prescripción de la acción.</p></div></details></div></article><article class="plazo"><div class="fig">20 días</div><div class="txt"><h5>Reanudación de prescripción después de mediación</h5><p>A partir de los veinte días desde que el acta de cierre esté a disposición.</p><span class="art">Art. 2542</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2542.- Suspensión por pedido de mediación. El curso de la prescripción se suspende desde la expedición por medio fehaciente de la comunicación de la fecha de la audiencia de mediación o desde su celebración, lo que ocurra primero. El plazo de prescripción se reanuda a partir de los veinte días contados desde el momento en que el acta de cierre del procedimiento de mediación se encuentre a disposición de las partes.</p></div></details></div></article></div><h4><span class="sk">Sección 4ª</span> Dispensa de la prescripción</h4><div class="grid"><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Dispensa de prescripción cumplida (ejercicio de acción)</h5><p>Seis meses siguientes a la cesación de obstáculos.</p><span class="art">Art. 2550</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2550.- Requisitos. El juez puede dispensar de la prescripción ya cumplida al titular de la acción, si dificultades de hecho o maniobras dolosas le obstaculizan temporalmente el ejercicio de la acción, y el titular hace valer sus derechos dentro de los seis meses siguientes a la cesación de los obstáculos. En el caso de personas incapaces sin representantes el plazo de seis meses se computa desde la cesación de la incapacidad o la aceptación del cargo por el representante. Esta disposición es aplicable a las sucesiones que permanecen vacantes sin curador, si el que es designado hace valer los derechos dentro de los seis meses de haber aceptado el cargo.</p></div></details></div></article><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Dispensa de prescripción (incapaces sin representante)</h5><p>Seis meses desde la cesación de la incapacidad o aceptación del cargo por el representante.</p><span class="art">Art. 2550</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2550.- Requisitos. El juez puede dispensar de la prescripción ya cumplida al titular de la acción, si dificultades de hecho o maniobras dolosas le obstaculizan temporalmente el ejercicio de la acción, y el titular hace valer sus derechos dentro de los seis meses siguientes a la cesación de los obstáculos. En el caso de personas incapaces sin representantes el plazo de seis meses se computa desde la cesación de la incapacidad o la aceptación del cargo por el representante. Esta disposición es aplicable a las sucesiones que permanecen vacantes sin curador, si el que es designado hace valer los derechos dentro de los seis meses de haber aceptado el cargo.</p></div></details></div></article><article class="plazo"><div class="fig">6 meses</div><div class="txt"><h5>Dispensa de prescripción (sucesiones vacantes sin curador)</h5><p>Seis meses de haber aceptado el cargo.</p><span class="art">Art. 2550</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2550.- Requisitos. El juez puede dispensar de la prescripción ya cumplida al titular de la acción, si dificultades de hecho o maniobras dolosas le obstaculizan temporalmente el ejercicio de la acción, y el titular hace valer sus derechos dentro de los seis meses siguientes a la cesación de los obstáculos. En el caso de personas incapaces sin representantes el plazo de seis meses se computa desde la cesación de la incapacidad o la aceptación del cargo por el representante. Esta disposición es aplicable a las sucesiones que permanecen vacantes sin curador, si el que es designado hace valer los derechos dentro de los seis meses de haber aceptado el cargo.</p></div></details></div></article></div></div><div class="cap"><h3><span class="ck">Capítulo 2</span> Prescripción liberatoria</h3><h4><span class="sk">Sección 2ª</span> Plazos de prescripción</h4><div class="grid"><article class="plazo"><div class="fig">Imprescriptible</div><div class="txt"><h5>Plazo genérico de prescripción</h5><p>Cinco años (excepto plazo diferente en la legislación local). Las acciones civiles derivadas de delitos de lesa humanidad son imprescriptibles.</p><span class="art">Art. 2560</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2560.- Plazo genérico. Las acciones civiles derivadas de delitos de lesa humanidad son imprescriptibles. El plazo de la prescripción es de cinco (5) años, excepto que esté previsto uno diferente en la legislación local. En materia de tributos establecidos por las provincias, la Ciudad Autónoma de Buenos Aires y/o los municipios, el término de la prescripción se regirá por lo dispuesto en la ley 11.683, texto ordenado en 1998 y sus modificaciones, o en la norma que en el futuro la sustituya. (Artículo sustituido por art. 34 de la Ley Nº 27.799 B.O. 2/1/2026. Vigencia: a partir del día de su publicación en el Boletín Oficial.)</p></div></details></div></article><article class="plazo"><div class="fig">10 años</div><div class="txt"><h5>Prescripción de daños por agresiones sexuales a incapaces</h5><p>Diez años (desde el cese de la incapacidad).</p><span class="art">Art. 2561</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2561.- Plazos especiales. El reclamo del resarcimiento de daños por agresiones sexuales infligidas a personas incapaces prescribe a los diez años. El cómputo del plazo de prescripción comienza a partir del cese de la incapacidad. El reclamo de la indemnización de daños derivados de la responsabilidad civil prescribe a los tres años. (Último párrafo derogado por art. 3º de la Ley Nº 27.586 B.O. 16/12/2020)</p></div></details></div></article><article class="plazo"><div class="fig">3 años</div><div class="txt"><h5>Prescripción de indemnización por responsabilidad civil</h5><p>Tres años.</p><span class="art">Art. 2561</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2561.- Plazos especiales. El reclamo del resarcimiento de daños por agresiones sexuales infligidas a personas incapaces prescribe a los diez años. El cómputo del plazo de prescripción comienza a partir del cese de la incapacidad. El reclamo de la indemnización de daños derivados de la responsabilidad civil prescribe a los tres años. (Último párrafo derogado por art. 3º de la Ley Nº 27.586 B.O. 16/12/2020)</p></div></details></div></article><article class="plazo"><div class="fig">2 años</div><div class="txt"><h5>Nulidad relativa, revisión e inoponibilidad por vicios de la voluntad</h5><p>Dos años, desde que cesó la violencia o desde que el error o el dolo se conocieron o pudieron ser conocidos.</p><span class="art">Arts. 2562, inc. a) y 2563, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2562.- Plazo de prescripción de dos años. Prescriben a los dos años: a) el pedido de declaración de nulidad relativa y de revisión de actos jurídicos; b) el reclamo de derecho común de daños derivados de accidentes y enfermedades del trabajo; c) el reclamo de todo lo que se devenga por años o plazos periódicos más cortos, excepto que se trate del reintegro de un capital en cuotas; d) el reclamo de los daños derivados del contrato de transporte de personas o cosas; e) el pedido de revocación de la donación por ingratitud o del legado por indignidad; f) el pedido de declaración de inoponibilidad nacido del fraude.</p><p>ARTICULO 2563.- Cómputo del plazo de dos años. En la acción de declaración de nulidad relativa, de revisión y de inoponibilidad de actos jurídicos, el plazo se cuenta: a) si se trata de vicios de la voluntad, desde que cesó la violencia o desde que el error o el dolo se conocieron o pudieron ser conocidos; b) en la simulación entre partes, desde que, requerida una de ellas, se negó a dejar sin efecto el acto simulado; c) en la simulación ejercida por tercero, desde que conoció o pudo conocer el vicio del acto jurídico; d) en la nulidad por incapacidad, desde que ésta cesó; e) en la lesión, desde la fecha en que la obligación a cargo del lesionado debía ser cumplida; f) en la acción de fraude, desde que se conoció o pudo conocer el vicio del acto; g) en la revisión de actos jurídicos, desde que se conoció o pudo conocer la causa de revisión.</p></div></details></div></article><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Prescripción de reclamo por vicios redhibitorios</h5><p>Un año.</p><span class="art">Art. 2564, inc. a)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2564.- Plazo de prescripción de un año. Prescriben al año: a) el reclamo por vicios redhibitorios; b) las acciones posesorias; c) el reclamo contra el constructor por responsabilidad por ruina total o parcial, sea por vicio de construcción, del suelo o de mala calidad de los materiales, siempre que se trate de obras destinadas a larga duración. El plazo se cuenta desde que se produjo la ruina; d) los reclamos procedentes de cualquier documento endosable o al portador, cuyo plazo comienza a correr desde el día del vencimiento de la obligación; e) los reclamos a los otros obligados por repetición de lo pagado en concepto de alimentos; f) la acción autónoma de revisión de la cosa juzgada.</p></div></details></div></article><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Prescripción de acciones posesorias</h5><p>Un año.</p><span class="art">Art. 2564, inc. b)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2564.- Plazo de prescripción de un año. Prescriben al año: a) el reclamo por vicios redhibitorios; b) las acciones posesorias; c) el reclamo contra el constructor por responsabilidad por ruina total o parcial, sea por vicio de construcción, del suelo o de mala calidad de los materiales, siempre que se trate de obras destinadas a larga duración. El plazo se cuenta desde que se produjo la ruina; d) los reclamos procedentes de cualquier documento endosable o al portador, cuyo plazo comienza a correr desde el día del vencimiento de la obligación; e) los reclamos a los otros obligados por repetición de lo pagado en concepto de alimentos; f) la acción autónoma de revisión de la cosa juzgada.</p></div></details></div></article><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Prescripción de reclamo contra constructor por ruina</h5><p>Un año (desde que se produjo la ruina).</p><span class="art">Art. 2564, inc. c)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2564.- Plazo de prescripción de un año. Prescriben al año: a) el reclamo por vicios redhibitorios; b) las acciones posesorias; c) el reclamo contra el constructor por responsabilidad por ruina total o parcial, sea por vicio de construcción, del suelo o de mala calidad de los materiales, siempre que se trate de obras destinadas a larga duración. El plazo se cuenta desde que se produjo la ruina; d) los reclamos procedentes de cualquier documento endosable o al portador, cuyo plazo comienza a correr desde el día del vencimiento de la obligación; e) los reclamos a los otros obligados por repetición de lo pagado en concepto de alimentos; f) la acción autónoma de revisión de la cosa juzgada.</p></div></details></div></article><article class="plazo"><div class="fig">1 año</div><div class="txt"><h5>Prescripción de reclamos de documentos endosables/al portador</h5><p>Un año (desde el vencimiento de la obligación).</p><span class="art">Art. 2564, inc. d)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>ARTICULO 2564.- Plazo de prescripción de un año. Prescriben al año: a) el reclamo por vicios redhibitorios; b) las acciones posesorias; c) el reclamo contra el constructor por responsabilidad por ruina total o parcial, sea por vicio de construcción, del suelo o de mala calidad de los materiales, siempre que se trate de obras destinadas a larga duración. El plazo se cuenta desde que se produjo la ruina; d) los reclamos procedentes de cualquier documento endosable o al portador, cuyo plazo comienza a correr desde el día del vencimiento de la obligación; e) los reclamos a los otros obligados por repetición de lo pagado en concepto de alimentos; f) la acción autónoma de revisión de la cosa juzgada.</p></div></details></div></article></div></div></div></details></div></section>
+<section class="libro slate" id="l99" data-l="l99"><header><span class="lk">Anexo II</span><h2>Modificaciones a leyes complementarias</h2><span class="n">6 plazos</span></header><div class="titulos"><details class="titulo" open><summary><span class="t"><span class="tk">Ley 19.550</span> Sociedades</span><span class="n">5</span></summary><div class="in"><div class="cap"><div class="grid"><article class="plazo"><div class="fig">20 días</div><div class="txt"><h5>Presentación al Registro Público (acto constitutivo de sociedad)</h5><p>Dentro de los VEINTE (20) días del acto constitutivo.</p><span class="art">Art. 6° (Ley 19.550)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>Plazos para la inscripción. Toma de razón. Artículo 6°.- Dentro de los VEINTE (20) días del acto constitutivo, éste se presentará al Registro Público para su inscripción o, en su caso, a la autoridad de contralor. El plazo para completar el trámite será de TREINTA (30) días adicionales, quedando prorrogado cuando resulte excedido por el normal cumplimiento de los procedimientos. Inscripción tardía. La inscripción solicitada tardíamente o vencido el plazo complementario, sólo se dispone si no media oposición de parte interesada. Autorizados para la inscripción. Si no hubiera mandatarios especiales para realizar los trámites de constitución, se entiende que los representantes de la sociedad designados en el acto constitutivo se encuentran autorizados para realizarlos. En su defecto, cualquier socio puede instarla a expensas de la sociedad.</p></div></details></div></article><article class="plazo"><div class="fig">30 días</div><div class="txt"><h5>Plazo para completar trámite de inscripción de sociedad</h5><p>TREINTA (30) días adicionales.</p><span class="art">Art. 6° (Ley 19.550)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>Plazos para la inscripción. Toma de razón. Artículo 6°.- Dentro de los VEINTE (20) días del acto constitutivo, éste se presentará al Registro Público para su inscripción o, en su caso, a la autoridad de contralor. El plazo para completar el trámite será de TREINTA (30) días adicionales, quedando prorrogado cuando resulte excedido por el normal cumplimiento de los procedimientos. Inscripción tardía. La inscripción solicitada tardíamente o vencido el plazo complementario, sólo se dispone si no media oposición de parte interesada. Autorizados para la inscripción. Si no hubiera mandatarios especiales para realizar los trámites de constitución, se entiende que los representantes de la sociedad designados en el acto constitutivo se encuentran autorizados para realizarlos. En su defecto, cualquier socio puede instarla a expensas de la sociedad.</p></div></details></div></article><article class="plazo"><div class="fig">10 días</div><div class="txt"><h5>Derecho de receso (subsanación en sociedades)</h5><p>Dentro de los diez (10) días de quedar firme la decisión judicial.</p><span class="art">Art. 25 (Ley 19.550)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>Subsanación. Artículo 25.- En el caso de sociedades incluidas en esta Sección, la omisión de requisitos esenciales, tipificantes o no tipificantes, la existencia de elementos incompatibles con el tipo elegido o la omisión de cumplimiento de requisitos formales, pueden subsanarse a iniciativa de la sociedad o de los socios en cualquier tiempo durante el plazo de la duración previsto en el contrato. A falta de acuerdo unánime de los socios, la subsanación puede ser ordenada judicialmente en procedimiento sumarísimo. En caso necesario, el juez puede suplir la falta de acuerdo, sin imponer mayor responsabilidad a los socios que no lo consientan. El socio disconforme podrá ejercer el derecho de receso dentro de los DIEZ (10) días de quedar firme la decisión judicial, en los términos del artículo 92. Disolución. Liquidación. Cualquiera de los socios puede provocar la disolución de la sociedad cuando no media estipulación escrita del pacto de duración, notificando fehacientemente tal decisión a todos los socios. Sus efectos se producirán de pleno derecho entre los socios a los NOVENTA (90) días de la última notificación. Los socios que deseen permanecer en la sociedad, deben pagar a los salientes su parte social. La liquidación se rige por las normas del contrato y de esta ley.</p></div></details></div></article><article class="plazo"><div class="fig">90 días</div><div class="txt"><h5>Disolución de sociedad sin pacto de duración (efectos)</h5><p>A los NOVENTA (90) días de la última notificación.</p><span class="art">Art. 25 (Ley 19.550)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>Subsanación. Artículo 25.- En el caso de sociedades incluidas en esta Sección, la omisión de requisitos esenciales, tipificantes o no tipificantes, la existencia de elementos incompatibles con el tipo elegido o la omisión de cumplimiento de requisitos formales, pueden subsanarse a iniciativa de la sociedad o de los socios en cualquier tiempo durante el plazo de la duración previsto en el contrato. A falta de acuerdo unánime de los socios, la subsanación puede ser ordenada judicialmente en procedimiento sumarísimo. En caso necesario, el juez puede suplir la falta de acuerdo, sin imponer mayor responsabilidad a los socios que no lo consientan. El socio disconforme podrá ejercer el derecho de receso dentro de los DIEZ (10) días de quedar firme la decisión judicial, en los términos del artículo 92. Disolución. Liquidación. Cualquiera de los socios puede provocar la disolución de la sociedad cuando no media estipulación escrita del pacto de duración, notificando fehacientemente tal decisión a todos los socios. Sus efectos se producirán de pleno derecho entre los socios a los NOVENTA (90) días de la última notificación. Los socios que deseen permanecer en la sociedad, deben pagar a los salientes su parte social. La liquidación se rige por las normas del contrato y de esta ley.</p></div></details></div></article><article class="plazo"><div class="fig">60 días</div><div class="txt"><h5>Dejar sin efecto disolución por cancelación oferta pública</h5><p>Por resolución de asamblea extraordinaria reunida dentro de los SESENTA (60) días.</p><span class="art">Art. 94, inc. 8) (Ley 19.550)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>Disolución: causas. Artículo 94.- La sociedad se disuelve: 1) por decisión de los socios; 2) por expiración del término por el cual se constituyó; 3) por cumplimiento de la condición a la que se subordinó su existencia; 4) por consecución del objeto por el cual se formó, o por la imposibilidad sobreviniente de lograrlo; 5) por la pérdida del capital social; 6) por declaración en quiebra; la disolución quedará sin efecto si se celebrare avenimiento o se dispone la conversión; 7) por su fusión, en los términos del artículo 82; 8) por sanción firme de cancelación de oferta pública o de la cotización de sus acciones; la disolución podrá quedar sin efecto por resolución de asamblea extraordinaria reunida dentro de los SESENTA (60) días, de acuerdo al artículo 244, cuarto párrafo; 9) por resolución firme de retiro de la autorización para funcionar si leyes especiales la impusieran en razón del objeto.</p></div></details></div></article></div></div></div></details><details class="titulo" open><summary><span class="t"><span class="tk">Ley 24.240</span> Defensa del consumidor</span><span class="n">1</span></summary><div class="in"><div class="cap"><div class="grid"><article class="plazo"><div class="fig">3 años</div><div class="txt"><h5>Prescripción de sanciones (Ley 24.240)</h5><p>Tres años.</p><span class="art">Art. 50 (Ley 24.240)</span><details class="orig"><summary>Texto original</summary><div class="ot"><p>Artículo 50.- Prescripción. Las sanciones emergentes de la presente ley prescriben en el término de TRES (3) años. La prescripción se interrumpe por la comisión de nuevas infracciones o por el inicio de las actuaciones administrativas.</p></div></details></div></article></div></div></div></details></div></section>
+<div class="empty" id="empty">No hay plazos que coincidan. Probá con otra palabra o quitá el filtro de Libro.</div>
+<div class="foot">Fuente: Ley 26.994, Anexo I (Código Civil y Comercial) y Anexo II (leyes 19.550 y 24.240).</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const q=$('q'),cards=[...document.querySelectorAll('.plazo')],libros=[...document.querySelectorAll('.libro')],chips=[...document.querySelectorAll('.chip')];
+let lib='';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const words=s=>norm(s).match(/[a-z0-9]+/g)||[];
+const STOP=new Set('de del la las el los lo al a y e o u en con por para que se su sus es son ser un una unos unas como si no mas muy le les me mi yo tu te sobre entre hay ha han este esta esto ese esa cuando donde cual cuales quiero quiere busco buscar necesito puede pueden debe deben tiene tienen'.split(' '));
+function stem(w){
+  w=w.replace(/^(.{3,}(?:ar|er|ir))(?:me|te|se|nos|lo|la|los|las|le|les)$/,'$1');
+  if(/^\d+$/.test(w)||w.length<5) return w;
+  const suf=['amientos','amiento','imientos','imiento','aciones','acion','uciones','ucion','adores','adora','ador','mente','ables','ible','able','ando','iendo','ados','adas','idos','idas','ado','ada','ido','ida','ante','es','s','ar','er','ir','a','o','e'];
+  for(const x of suf){ if(w.endsWith(x)&&w.length-x.length>=4) return w.slice(0,-x.length); }
+  return w;
+}
+const NUM={1:'uno un una',2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez',15:'quince',20:'veinte',24:'veinticuatro',30:'treinta',35:'treinta y cinco',48:'cuarenta y ocho',50:'cincuenta',60:'sesenta',90:'noventa'};
+const GROUPS=[
+ 'alquiler locacion arrendamiento renta canon locatario inquilino locador propietario dueno sublocacion',
+ 'plazo termino lapso periodo duracion vigencia tiempo',
+ 'vencimiento caducidad prescripcion prescribe extincion vence caduca',
+ 'vivienda hogar habitacional casa residencia',
+ 'hijo hijos menor menores nino nina ninos adolescente progenitor progenitores padre madre padres',
+ 'matrimonio casamiento conyuge conyuges casado casados contrayentes',
+ 'pareja conviviente convivientes convivencial union convivencia',
+ 'herencia sucesion heredero herederos causante legado fallecimiento muerte difunto',
+ 'deuda deudor obligacion credito acreedor',
+ 'pago pagar abono cancelacion saldo cuota',
+ 'compra compraventa venta comprador vendedor comprar vender',
+ 'demanda juicio reclamo reclamar accion pleito',
+ 'consumidor cliente usuario consumo contratacion compra comprar',
+ 'contrato convenio acuerdo pacto',
+ 'edificio consorcio horizontal ph administrador copropietarios',
+ 'sociedad empresa compania socios',
+ 'desalojo lanzamiento desahucio',
+ 'aviso notificacion notificar comunicacion intimacion intimar emplazar preaviso',
+ 'garantia fianza aval fiador',
+ 'inmueble inmuebles propiedad terreno',
+ 'mueble muebles cosa cosas bien bienes',
+ 'revocar revocacion arrepentimiento rescision rescindir resolver resolucion',
+ 'juez tribunal judicial juzgado justicia',
+ 'mes meses mensual',
+ 'ano anos anual',
+ 'dia dias',
+ 'hora horas',
+ 'inventario relevamiento',
+ 'adopcion adoptar guarda',
+ 'alimentos cuota alimentaria manutencion',
+ 'nombre apellido prenombre',
+ 'registro inscripcion registrar inscribir',
+ 'rendicion cuentas'
+];
+const SYN=new Map();
+GROUPS.forEach(g=>{const st=[...new Set(g.split(' ').map(stem))];st.forEach(s=>{if(!SYN.has(s))SYN.set(s,new Set());st.forEach(x=>SYN.get(s).add(x))})});
+function accepted(term){
+  const set=new Set();const s=stem(term);set.add(s);
+  if(SYN.has(s)) SYN.get(s).forEach(x=>set.add(x));
+  if(/^\d+$/.test(term)&&NUM[+term]) NUM[+term].split(' ').forEach(w=>set.add(stem(w)));
+  for(const [n,ws] of Object.entries(NUM)) if(ws.split(' ').includes(term)) set.add(n);
+  return set;
+}
+function hit(tokens,acc){
+  for(const a of acc){
+    for(const t of tokens){
+      if(t===a) return true;
+      const sh=a.length<t.length?a:t,lg=a.length<t.length?t:a;
+      if(sh.length>=4&&lg.startsWith(sh)&&sh.length/lg.length>=0.6) return true;
+    }
+  }
+  return false;
+}
+cards.forEach(c=>{
+  const od=c.querySelector('.ot');
+  c._raw=[...od.querySelectorAll('p')].map(p=>p.textContent);
+  c._main=new Set(words(c.querySelector('.txt h5').textContent+' '+c.querySelector('.txt > p').textContent+' '+c.querySelector('.art').textContent+' '+c.querySelector('.fig').textContent).map(stem));
+  c._orig=new Set(words(c._raw.join(' ')).map(stem));
+  c._all=new Set([...c._main,...c._orig]);
+});
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function paint(c,accs){
+  const od=c.querySelector('.ot');
+  od.innerHTML=c._raw.map(p=>'<p>'+(accs.length?p.replace(/[A-Za-zÁÉÍÓÚÜáéíóúüÑñ0-9]+/g,w=>{const s=stem(norm(w));return accs.some(a=>[...a].some(x=>x===s||(x.length>=4&&s.length>=4&&((s.length<x.length?x.startsWith(s):s.startsWith(x))&&Math.min(s.length,x.length)/Math.max(s.length,x.length)>=0.6))))?'<mark>'+esc(w)+'</mark>':esc(w)}):esc(p))+'</p>').join('');
+}
+function apply(){
+  const raw=q.value.trim();
+  const terms=[...new Set(words(raw).filter(w=>!STOP.has(w)||/^\d+$/.test(w)))];
+  const accs=terms.map(accepted);
+  let partial=false,n=0;
+  const run=need=>{n=0;cards.forEach(c=>{
+    let k=0;accs.forEach(a=>{if(hit(c._all,a))k++});
+    const ok=(!lib||c.closest('.libro').dataset.l===lib)&&(!terms.length||k>=need);
+    c.hidden=!ok;c._ok=ok;c._inMain=terms.length?accs.some(a=>hit(c._main,a)):false;if(ok)n++;});};
+  run(terms.length);
+  if(!n&&terms.length>1){partial=true;run(Math.max(1,Math.ceil(terms.length/2)));}
+  cards.forEach(c=>{
+    paint(c,terms.length&&c._ok?accs:[]);
+    const d=c.querySelector('.orig');
+    if(terms.length&&c._ok){const inOrig=accs.some(a=>hit(c._orig,a));d.open=inOrig&&!accs.every(a=>hit(c._main,a));}
+    else if(!terms.length) d.open=false;
+  });
+  document.querySelectorAll('.cap').forEach(x=>x.hidden=!x.querySelector('.plazo:not([hidden])'));
+  document.querySelectorAll('.titulo').forEach(x=>{const v=!!x.querySelector('.plazo:not([hidden])');x.hidden=!v;if(terms.length&&v)x.open=true});
+  libros.forEach(x=>x.hidden=!x.querySelector('.plazo:not([hidden])'));
+  $('count').textContent=n+' de '+cards.length+' plazos'+(partial?' · coincidencia parcial: no hay artículos con todas las palabras, se muestran los que tienen al menos la mitad':'');
+  $('empty').style.display=n?'none':'block';
+}
+q.addEventListener('input',apply);
+chips.forEach(b=>b.addEventListener('click',()=>{lib=b.dataset.l;chips.forEach(x=>x.setAttribute('aria-pressed',x===b));apply();if(lib)$(lib).scrollIntoView()}));
+$('open').onclick=()=>document.querySelectorAll('.titulo').forEach(d=>d.open=true);
+$('close').onclick=()=>document.querySelectorAll('.titulo').forEach(d=>d.open=false);
+let showO=false;
+$('orig').onclick=e=>{showO=!showO;document.querySelectorAll('.plazo:not([hidden]) .orig').forEach(d=>d.open=showO);e.target.textContent=showO?'Ocultar textos originales':'Mostrar textos originales'};
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('.titulo,.orig').forEach(d=>d.open=true)});
+apply();
+</script>
 </body>
 </html>
